@@ -336,7 +336,6 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stage = section ? section.querySelector('.s3__pile') : null;
   if (!stage || !window.Matter) return;
   if (reduced) return;                       // 모션 줄이기 : 정적 더미 그대로
-  if (window.innerWidth <= 767) return;      // 모바일 : 정적 더미 (반응형 작업 때 다시 검토)
 
   var M = Matter;
   var Engine = M.Engine, Runner = M.Runner, Bodies = M.Bodies, Composite = M.Composite,

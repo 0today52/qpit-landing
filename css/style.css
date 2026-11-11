@@ -456,6 +456,11 @@ ul { list-style: none; }
   will-change: transform;
 }
 
+/* 터치 화면 : 태그 위에서 위아래로 쓸면 페이지 스크롤 (옆으로 끌거나 탭하면 태그가 움직임) */
+@media (hover: none) {
+  .s3__pile.is-physics .s3__tag { touch-action: pan-y; }
+}
+
 .s3__pile.is-physics .s3__tag:active {
   cursor: grabbing;
 }
@@ -991,7 +996,7 @@ ul { list-style: none; }
 .s8 {
   position: absolute;
   left: 50%;
-  top: 63.4%;
+  top: 54%;   /* 반원 안쪽, 눈금과 가깝게 (시안 63.4% → 사용자 요청으로 올림) */
   z-index: 1;
   transform: translate(-50%, -50%);
   width: max-content;
@@ -1201,11 +1206,14 @@ ul { list-style: none; }
   .s2__label { font-size: 15px; }
   .s2__value { margin-top: 6px; font-size: clamp(44px, 12vw, 56px); }
 
-  /* 섹션 3 : 태그 더미를 제목 아래로 (모바일은 물리 효과 없이 정적 더미) */
+  /* 섹션 3 : 모바일도 태그가 떨어져 쌓임 (섹션 = 한 화면, 태그는 작게)
+     물리 효과가 꺼진 경우(모션 줄이기)만 정적 더미를 제목 아래로 */
   .s3 { height: auto; min-height: 100vh; padding: 120px 12px 48px; }
+  .s3:has(.s3__pile.is-physics) { height: 100vh; height: 100svh; min-height: 600px; }
   .s3__title { font-size: clamp(22px, 6vw, 28px); }
   .s3__pile:not(.is-physics) { position: static; margin-top: 48px; padding: 0; }
-  .s3__tag { font-size: 12px; }
+  .s3__pile.is-physics { top: 220px; }   /* 태그는 제목 아래에만 쌓임 (제목을 덮지 않게) */
+  .s3__tag { padding: 0.75em 1.2em; font-size: 10.5px; }
 
   /* 섹션 4(줄자 카드) : 무대는 JS가 폭에 맞춰 더 크게 키우고 가운데 정렬, 섹션 안에서 세로 가운데 */
   .s4 { display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
