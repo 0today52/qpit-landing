@@ -1,0 +1,1240 @@
+/* ===== 폰트 =====
+   제목: G마켓 산스 / 본문: 프리텐다드 */
+@font-face {
+  font-family: "GmarketSans";
+  font-weight: 300;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff") format("woff");
+}
+@font-face {
+  font-family: "GmarketSans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");
+}
+@font-face {
+  font-family: "GmarketSans";
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");
+}
+/* ===== 기본 ===== */
+:root {
+  /* 브랜드 컬러 */
+  --main: #6DE7E8;
+  --sub: #BDFDC0;
+  --point: #F0BDC3;
+
+  /* 텍스트 : 제목 = 네이비 / 본문 = #494949 (네이비 배경 섹션은 흰색) */
+  --text: #0f1a22;     /* 제목 */
+  --text-2: #494949;   /* 본문 */
+  --text-sub: #696969; /* 제목 바로 밑 부제 (섹션 1·8) */
+  --text-dim: rgba(73, 73, 73, 0.16);
+
+  --bg: #ffffff;
+  --seam: #f6fbf9;   /* 파스텔 섹션 경계(1→2)에 모이는 아주 연한 색 = 페이지 뒤 바탕 */
+
+  /* 폰트 */
+  --font-title: "GmarketSans", "Pretendard Variable", Pretendard, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--seam);   /* 배율 때문에 경계가 픽셀 중간에 걸려도 비치는 바탕이 경계색과 같게 */
+  color: var(--text-2);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+ul { list-style: none; }
+
+/* ===== 섹션 1 : 인트로 =====
+   기준 시안 1920px 폭 / 수치는 vw로 비례 축소, clamp로 최소·최대 제한 */
+.s1 {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px;
+  text-align: center;
+
+  /* 파스텔 홀로그램 그라데이션 배경 (메인·서브·포인트 컬러) */
+  background:
+    linear-gradient(0deg, var(--seam) 0%, rgba(246, 251, 249, 0) 15%),   /* 맨 아래 → 섹션 2와 맞닿는 줄을 경계색으로 */
+    radial-gradient(60% 55% at 92% 8%,  rgba(240, 189, 195, 0.85) 0%, rgba(240, 189, 195, 0) 70%),
+    radial-gradient(55% 60% at 4% 96%,  rgba(109, 231, 232, 0.75) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(50% 50% at 18% 18%, rgba(189, 253, 192, 0.70) 0%, rgba(189, 253, 192, 0) 70%),
+    radial-gradient(45% 45% at 88% 88%, rgba(189, 253, 192, 0.60) 0%, rgba(189, 253, 192, 0) 70%),
+    linear-gradient(160deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%);
+  background-repeat: no-repeat;   /* 배율 때문에 경계가 소수점에 걸려도 맨 아래 줄 색이 위로 비치지 않게 */
+}
+
+.s1__inner {
+  position: relative;
+}
+
+.s1__title {
+  font-family: var(--font-title);
+  font-size: clamp(26px, 4.9vw, 94px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.s1__sub {
+  margin-top: clamp(20px, 3.4vw, 64px);
+  font-size: clamp(16px, 1.5vw, 29px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-sub);
+}
+
+.s1__title-line {
+  display: block;
+}
+
+/* JS가 제목을 글자 단위로 쪼갤 때 쓰는 클래스 (단어 중간 줄바꿈 방지) */
+.s1__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.s1__char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ===== 고민 문구 =====
+   기본(스크립트 없음·모션 줄이기) : 세로 목록
+   .is-stack (JS) : 겹쳐 놓고 스크롤로 한 문장씩 굴러 올라오는 무대 */
+.s1__pains {
+  margin-top: clamp(48px, 6.8vw, 130px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 1.9vw, 36px);
+}
+
+.s1__pain {
+  --pain-icon-gap: 0.35em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pain-icon-gap);
+  font-size: clamp(17px, 2.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--text-dim);
+}
+
+.s1__pain.is-active {
+  color: var(--text-2);
+}
+
+.s1__pain-text {
+  display: block;
+}
+
+.s1__pain-icon {
+  display: block;
+  width: 1.9em;
+  height: 1.9em;
+  object-fit: contain;
+}
+
+/* --- 무대 모드 --- */
+.s1__inner {
+  width: 100%;
+}
+
+.s1__pains.is-stack {
+  position: relative;
+  display: block;
+  /* 높이는 JS가 문장 크기에 맞춰 지정 */
+}
+
+.s1__pains.is-stack .s1__pain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  white-space: nowrap;
+  color: var(--text-2);
+  will-change: transform, opacity, filter;
+}
+
+.s1__pains.is-stack .s1__pain-icon {
+  position: absolute;
+  left: calc(50% + var(--pain-text-half, 0px) + var(--pain-icon-gap));
+  top: 50%;
+  margin-top: -0.95em;
+  will-change: transform, opacity;
+}
+
+/* 모바일 : 아이콘을 문장 옆이 아닌 위로 */
+@media (max-width: 767px) {
+  .s1__pains.is-stack {
+    margin-top: 88px; /* 문장 위에 뜨는 이모지 자리 */
+  }
+
+  .s1__pains.is-stack .s1__pain-icon {
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 8px);
+    margin-top: 0;
+    margin-left: -0.95em;
+  }
+}
+
+/* ===== 섹션 2 : 문제 수치 =====
+   기준 시안 1920px 폭 */
+.s2 {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh; /* 고정(pin)되는 동안 아래가 비어 보이지 않게 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px;
+  text-align: center;
+}
+
+/* 배경은 이 막에 : 섹션 1 배경을 위아래로 뒤집은 그라데이션
+   → 섹션 1 맨 아래 줄과 섹션 2 맨 위 줄의 색이 같아 경계선 없이 이어짐 (둘 다 경계색 --seam 으로 모임) */
+.s2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--seam) 0%, rgba(246, 251, 249, 0) 15%),   /* 맨 위 → 섹션 1과 맞닿는 줄을 경계색으로 */
+    radial-gradient(60% 55% at 92% 92%, rgba(240, 189, 195, 0.85) 0%, rgba(240, 189, 195, 0) 70%),
+    radial-gradient(55% 60% at 4% 4%,   rgba(109, 231, 232, 0.75) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(50% 50% at 18% 82%, rgba(189, 253, 192, 0.70) 0%, rgba(189, 253, 192, 0) 70%),
+    radial-gradient(45% 45% at 88% 12%, rgba(189, 253, 192, 0.60) 0%, rgba(189, 253, 192, 0) 70%),
+    linear-gradient(20deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* 경계 단색 띠 : 섹션 1·2 경계 위아래 몇 px를 경계색 한 겹으로 덮음
+   화면 배율(110%·125% 등)에서 경계가 픽셀 중간에 걸리면 그라데이션 층들이 반투명하게 섞이며
+   하늘색 층이 1px 줄로 비치는데, 단색 한 겹이면 섞여도 같은 색 (섹션 2는 고정(pin)이라 margin으로는 못 겹침) */
+.s2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 6px;
+  z-index: -1;
+  background: var(--seam);
+  pointer-events: none;
+}
+
+.s2__title {
+  font-family: var(--font-title);
+  font-size: clamp(24px, 2.1vw, 40px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.s2__title-line {
+  display: block;
+}
+
+/* 제목 하이라이트 — 메인 컬러 띠가 왼쪽부터 깔린다 (JS가 scaleX 트윈)
+   섹션 8 '다이어트'도 같은 모양 */
+.s2__hl,
+.s8__hl {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.s2__hl-bg,
+.s8__hl-bg {
+  position: absolute;
+  inset: 0.04em -0.12em;
+  z-index: -1;
+  background: var(--main);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.s2__hl-text,
+.s8__hl-text {
+  position: relative;
+  z-index: 1;
+}
+
+.s2__stats {
+  margin-top: clamp(56px, 5.5vw, 105px);
+  display: grid;
+  grid-template-columns: repeat(3, clamp(200px, 18.1vw, 348px));
+  justify-content: center;
+}
+
+.s2__label {
+  font-size: clamp(15px, 1.1vw, 21px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+}
+
+.s2__value {
+  margin-top: clamp(6px, 0.6vw, 12px);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22em;
+  font-size: clamp(48px, 5vw, 96px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums; /* 카운트 중 숫자 폭이 흔들리지 않게 */
+}
+
+.s2__unit {
+  font-size: 0.7em;
+  font-weight: 700;
+}
+
+/* 모바일 : 수치를 세로로 쌓음 */
+@media (max-width: 767px) {
+  .s2__stats {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+}
+
+/* ===== 섹션 3 : 수많은 구독 서비스 =====
+   기준 시안 1920px 폭 / 어두운 배경 + 흰 글씨, 강조는 메인 컬러 */
+.s3 {
+  --edge: -35;       /* 파스텔이 남아 있는 높이(%) : 100 = 전부 파스텔, -35 = 전부 네이비 (스크롤에 따라 JS가 바꿈) */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: max(100vh, clamp(860px, 63vw, 1210px));  /* 최소 한 화면 : 고정되는 동안 제목이 끝까지 채워지게 */
+  padding: clamp(210px, 21.9vw, 420px) 16px 0;  /* 제목 위 여백 (1920 기준 420px) */
+  background: #0f1a22;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 섹션 2 아래쪽과 같은 파스텔 막
+   스크롤하면 아래쪽부터 네이비가 차오르며 파스텔을 위로 밀어냄 (위쪽 경계는 끝까지 파스텔이라 섹션 2와 끊기지 않음) */
+.s3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* 섹션 2 배경을 위아래로 뒤집은 것(= 섹션 1과 같은 배치) → 섹션 2 맨 아래 줄과 색이 같아 경계선 없이 이어짐 */
+  background:
+    radial-gradient(60% 55% at 92% 8%,  rgba(240, 189, 195, 0.85) 0%, rgba(240, 189, 195, 0) 70%),
+    radial-gradient(55% 60% at 4% 96%,  rgba(109, 231, 232, 0.75) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(50% 50% at 18% 18%, rgba(189, 253, 192, 0.70) 0%, rgba(189, 253, 192, 0) 70%),
+    radial-gradient(45% 45% at 88% 88%, rgba(189, 253, 192, 0.60) 0%, rgba(189, 253, 192, 0) 70%),
+    linear-gradient(160deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%);
+  background-repeat: no-repeat;   /* 배율 때문에 경계가 소수점에 걸려도 맨 아래 줄 색이 위로 비치지 않게 */
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--edge) * 1%), transparent calc((var(--edge) + 35) * 1%));
+  mask-image: linear-gradient(180deg, #000 calc(var(--edge) * 1%), transparent calc((var(--edge) + 35) * 1%));
+  pointer-events: none;
+}
+
+/* 제목 글자 채우기용 (JS가 쪼갬) */
+.s3__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.s3__title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-title);
+  font-size: clamp(24px, 2.1vw, 40px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.s3__title-line {
+  display: block;
+}
+
+.s3__em {
+  font-style: normal;
+  color: inherit; /* 강조색 없이 전부 흰색 */
+}
+
+
+
+/* --- 구독 서비스 태그 더미 (스컹크웍스 푸터 키워드 태그 참고) ---
+   지금은 정적 배치, 인터랙션 단계에서 물리 효과로 떨어져 쌓이게 바꿀 예정 */
+.s3__pile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap-reverse; /* 먼저 나오는 태그가 맨 아래 줄 → 아래가 넓은 더미 모양 */
+  justify-content: center;
+  align-content: flex-start;
+  padding: 0 2vw clamp(20px, 2vw, 40px);
+}
+
+.s3__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: -0.2em 0.08em;
+  padding: 1em 2em;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  font-size: clamp(12px, 0.95vw, 18px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  transform: rotate(var(--r, 0deg));
+}
+
+/* 로고는 메인 컬러로 통일 (img/logos/main/ 에 메인 컬러로 칠한 로고 파일) */
+.s3__tag-logo {
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 1.5em;
+  object-fit: contain;
+}
+
+
+/* 로고 파일이 없는 서비스용 임시 이니셜 마크 */
+.s3__tag-mark {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  font-size: 0.62em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* --- 물리 모드 (JS) : 태그가 떨어져 쌓이는 무대 --- */
+.s3__pile.is-physics {
+  top: 0;    /* 섹션 전체가 무대 → 태그가 제목 쪽에서부터 떨어짐 */
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.s3__pile.is-physics .s3__tag {
+  position: absolute;
+  transition: opacity 0.25s ease;  /* 나타날 때 살짝 페이드 */
+  left: 0;
+  top: 0;
+  margin: 0;
+  transform: none;
+  opacity: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+}
+
+.s3__pile.is-physics .s3__tag:active {
+  cursor: grabbing;
+}
+
+.s3__tag-logo {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* ===== 섹션 4 : 구독 서비스 종류 카드 6장 + 줄자 띠 =====
+   시안 좌표(2000x893)로 무대를 만들고, JS가 화면 폭에 맞게 --s 로 축소 */
+.s4 {
+  min-height: 100vh;     /* 고정되는 동안 아래가 비어 보이지 않게 */
+  background: #0f1a22;   /* 섹션 3과 같은 네이비 */
+  overflow: hidden;
+  padding-top: clamp(80px, 8.3vw, 160px);   /* 위쪽 여백 */
+}
+
+.s4__wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2000 / 893;
+}
+
+.s4__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2000px;
+  height: 893px;
+  transform: scale(var(--s, 0.96));
+  transform-origin: 0 0;
+  perspective: 2600px;
+  perspective-origin: 50% 40%;
+}
+
+/* 원통 : 가운데 카드가 화면과 같은 깊이에 오도록 반지름만큼 뒤로 + 시안처럼 살짝 기울임 */
+.s4__ring {
+  --r: 400px;   /* 앞 카드가 화면과 같은 깊이에 오도록 원통을 뒤로 미는 거리 */
+  position: absolute;
+  left: 1000px;
+  top: 380px;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateZ(-4deg) scale3d(1.12, 1.12, 1.12);  /* 살짝 위에서 / 전체 12% 확대 */
+}
+
+/* 카드 : 300x400 판을 원통 둘레에 배치 (yesoni.kr 회전목마처럼 같은 간격으로)
+   앞면·뒷면을 따로 둬서 원 뒤쪽을 돌 때는 뒷면이 보임 */
+.s4__card {
+  position: absolute;
+  left: -150px;
+  top: -200px;
+  width: 300px;
+  height: 400px;
+  transform-style: preserve-3d;
+  color: var(--text);   /* 파스텔 카드 위 : 제목 네이비 */
+  text-align: left;
+  /* JS가 --a(원 위 각도), --r(반지름) 등을 매 순간 지정 */
+  transform:
+    translate3d(var(--dx, 0px), var(--dy, 0px), var(--dz, 0px))
+    rotateY(var(--a, 0deg))
+    translateZ(var(--r))
+    rotateY(var(--face, 0deg))
+    rotateZ(var(--rz, 0deg))
+    rotateX(var(--rx, 0deg))
+    scale(var(--sc, 1));
+}
+
+.s4__card-front,
+.s4__card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  /* 섹션 1·2와 같은 파스텔 홀로그램 바탕 + 얇은 흰 테두리 */
+  background:
+    radial-gradient(70% 55% at 0% 0%,     rgba(109, 231, 232, 0.55) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(60% 50% at 100% 0%,   rgba(189, 253, 192, 0.55) 0%, rgba(189, 253, 192, 0) 70%),
+    radial-gradient(70% 55% at 100% 100%, rgba(240, 189, 195, 0.65) 0%, rgba(240, 189, 195, 0) 70%),
+    radial-gradient(60% 50% at 0% 100%,   rgba(189, 253, 192, 0.45) 0%, rgba(189, 253, 192, 0) 70%),
+    linear-gradient(160deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  backface-visibility: hidden;
+  filter: brightness(var(--dim, 1));   /* 뒤쪽일수록 어둡게 (JS) */
+}
+
+.s4__card-front {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px 28px;
+}
+
+/* 뒷면 : 내용 없이 같은 파스텔 (원 뒤쪽이라 JS가 어둡게 처리) */
+.s4__card-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(70% 55% at 100% 0%, rgba(109, 231, 232, 0.45) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(70% 55% at 0% 100%, rgba(240, 189, 195, 0.5) 0%, rgba(240, 189, 195, 0) 70%),
+    linear-gradient(200deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%);
+}
+
+/* 카드 안 : 아이콘 + 종류 이름 + 대표 서비스 (줄자가 카드 아래쪽을 지나가서 글은 위쪽) */
+.s4__card-icon {
+  width: 104px;
+  height: 104px;
+  margin-bottom: 14px;
+}
+
+.s4__card-title {
+  font-family: var(--font-title);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.s4__card-desc {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-2);   /* 본문 */
+  word-break: keep-all;
+}
+
+/* 줄자 띠 : 카드와 같은 원통 안에 감긴 3D 고리 (JS가 조각 94개로 만듦)
+   조각 하나 = 큰 눈금 한 칸. --k 는 조각이 늘어나거나 줄어든 비율 (눈금 간격도 같이) */
+.s4__band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.s4__seg {
+  --k: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 44px;
+  transform-style: preserve-3d;
+}
+
+.s4__seg-front,
+.s4__seg-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* 앞면 : 밝은 강철 띠 + 곡면 광택 + 메인 컬러 테두리 + 위·아래 눈금 */
+.s4__seg-front {
+  border-top: 2px solid var(--main);
+  border-bottom: 2px solid var(--main);
+  background:
+    /* 큰 눈금 (조각 시작) */
+    linear-gradient(90deg, #0f1a22 0 1.6px, transparent 1.6px) 0 0 / 100% 46% no-repeat,
+    /* 중간 눈금 (조각 가운데) */
+    linear-gradient(90deg, transparent calc(50% - 0.7px), #0f1a22 calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 0 0 / 100% 32% no-repeat,
+    /* 위 작은 눈금 */
+    repeating-linear-gradient(90deg, rgba(15, 26, 34, 0.75) 0 1.2px, transparent 1.2px calc(9px * var(--k))) 0 0 / 100% 22% no-repeat,
+    /* 아래 작은 눈금 */
+    repeating-linear-gradient(90deg, rgba(15, 26, 34, 0.45) 0 1.2px, transparent 1.2px calc(9px * var(--k))) 0 100% / 100% 14% no-repeat,
+    /* 곡면 광택 */
+    linear-gradient(180deg, transparent 20%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.9) 42%, transparent 54%, rgba(15, 26, 34, 0.06) 100%),
+    #e6f4f4;
+}
+
+.s4__seg-num {
+  position: absolute;
+  left: 4px;
+  top: 52%;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0f1a22;
+}
+
+/* 줄자 끝 (0 눈금) : 금속 고리 — 한 바퀴 감고 겹쳐진 시작점 */
+.s4__seg--end .s4__seg-front::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: -5px;
+  bottom: -5px;
+  width: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8a9aa3, #dfe7ea 45%, #8a9aa3);
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.35);
+}
+
+/* 뒷면 : 카드 뒤로 돌아간 부분 */
+.s4__seg-back {
+  transform: rotateY(180deg);
+  border-top: 2px solid #3a5564;
+  border-bottom: 2px solid #3a5564;
+  background: #22323d;
+}
+
+/* ===== 섹션 5 : 한곳에 모아 관리 =====
+   섹션 4와 같은 네이비 위 가운데 제목 (섹션 3 제목과 같은 글자 크기) */
+.s5 {
+  position: relative;
+  min-height: 100vh;     /* 고정되는 동안 한 화면을 채움 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px;
+  background: #0f1a22;
+  color: #ffffff;
+  text-align: center;
+}
+
+.s5__title {
+  font-family: var(--font-title);
+  font-size: clamp(24px, 2.1vw, 40px);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
+
+.s5__title-line {
+  display: block;
+}
+
+/* 제목 글자 채우기용 (JS가 쪼갬) */
+.s5__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 같은 네이비 섹션끼리 이어지는 경계 : 화면 배율(125%·150%)에서 생기는 1px 틈을 살짝 덮음
+   (섹션 3→5 : 5 위쪽 / 5→4 : 5 아래쪽 (섹션 4는 overflow:hidden이라 자기 위쪽을 못 덮음) / 4→6 : 6 위쪽) */
+.s5::before,
+.s5::after,
+.s6::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 6px;
+  background: #0f1a22;
+  pointer-events: none;
+}
+.s5::after {
+  top: auto;
+  bottom: -3px;
+}
+
+/* ===== 섹션 6 : 기능 8가지 =====
+   같은 네이비 위에 4×2 카드. 앞면 = 아이콘 + 기능 이름 (섹션 4 카드처럼 어두운 판 + 얇은 테두리)
+   뒷면 = 설명 (파스텔 홀로그램 판). 마우스를 올리면 뒤집힘 (konabizcard.com '왜 반드시 코나비즈' 카드 참고)
+   아이콘은 섹션 1·4와 같은 3D 이모지 */
+.s6 {
+  position: relative;
+  background: #0f1a22;
+  color: #ffffff;
+  padding: clamp(48px, 5.2vw, 100px) 16px clamp(120px, 12.5vw, 240px);  /* 위 : 앞 섹션(줄자 카드)과 가깝게 */
+}
+
+.s6__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.25vw, 24px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.s6__item {
+  position: relative;
+  height: clamp(260px, 17.5vw, 336px);
+  perspective: 1400px;
+  text-align: center;
+  outline: none;
+  cursor: default;
+}
+
+/* 앞·뒷면 공통 판 */
+.s6__front,
+.s6__back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  border-radius: 28px;
+}
+
+/* 앞면 : 아이콘 + 기능 이름 */
+.s6__front {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, #182730 0%, #111c24 100%);
+  transform: rotateY(0deg);
+  transition: transform 0.2s 0.2s ease-out, opacity 0s 0.2s;
+}
+
+/* 뒷면 : 설명. 처음엔 반대쪽으로 90° 돌아가 옆면만 (안 보임) */
+.s6__back {
+  border: 1px solid rgba(109, 231, 232, 0.6);
+  background:
+    radial-gradient(70% 60% at 0% 0%,   rgba(109, 231, 232, 0.55) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(70% 60% at 100% 100%, rgba(240, 189, 195, 0.6) 0%, rgba(240, 189, 195, 0) 70%),
+    radial-gradient(60% 50% at 100% 0%, rgba(189, 253, 192, 0.55) 0%, rgba(189, 253, 192, 0) 70%),
+    linear-gradient(160deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%);
+  transform: rotateY(-90deg);
+  opacity: 0;   /* 옆면 상태일 때 가운데 얇은 선으로 비치지 않게 */
+  transition: transform 0.2s ease-in, opacity 0s 0.2s;
+}
+
+/* 뒤집기 : 앞면이 먼저 90° 돌아 옆면이 되고 → 이어서 뒷면이 돌아 나옴 (돌아올 땐 반대 순서)
+   - 마우스가 있는 화면 : 올리면 뒤집힘 / 키보드 : Tab 으로 가면 뒤집힘
+   - 터치 화면 : 탭하면 is-flipped (JS), 다시 탭하면 돌아옴 (터치에선 :hover가 남아 있어서 마우스 화면에서만 :hover 사용) */
+.s6__item:focus-visible .s6__front,
+.s6__item.is-flipped .s6__front {
+  transform: rotateY(90deg);
+  opacity: 0;
+  transition: transform 0.2s ease-in, opacity 0s 0.2s;
+}
+.s6__item:focus-visible .s6__back,
+.s6__item.is-flipped .s6__back {
+  transform: rotateY(0deg);
+  opacity: 1;
+  transition: transform 0.2s 0.2s ease-out, opacity 0s 0.2s;
+}
+@media (hover: hover) {
+  .s6__item:hover .s6__front {
+    transform: rotateY(90deg);
+    opacity: 0;
+    transition: transform 0.2s ease-in, opacity 0s 0.2s;
+  }
+  .s6__item:hover .s6__back {
+    transform: rotateY(0deg);
+    opacity: 1;
+    transition: transform 0.2s 0.2s ease-out, opacity 0s 0.2s;
+  }
+}
+
+/* 아이콘 : 1em = 아이콘 한 변 (겹쳐 그린 배지·점도 같이 커지고 작아짐) */
+.s6__icon {
+  position: relative;
+  display: block;
+  width: 1em;
+  height: 1em;
+  margin: 0 auto clamp(20px, 1.7vw, 32px);
+  font-size: clamp(76px, 5.2vw, 100px);
+}
+
+.s6__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.s6__name {
+  font-family: var(--font-title);
+  font-size: clamp(18px, 1.45vw, 28px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.s6__desc {
+  font-size: clamp(15px, 1.05vw, 20px);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+}
+
+/* 종 + 숫자 1 배지 */
+.s6__badge {
+  position: absolute;
+  top: 0;
+  right: -0.02em;
+  display: grid;
+  place-items: center;
+  font-size: 0.22em;   /* 숫자 크기 = 아이콘의 22% */
+  width: 1.64em;       /* 아이콘의 36% */
+  height: 1.64em;
+  padding-top: 0.08em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9db3 0%, #f2577c 70%);
+  box-shadow: inset 0 -0.1em 0.2em rgba(150, 20, 60, 0.35), 0 0.12em 0.25em rgba(0, 0, 0, 0.25);
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+
+/* 말풍선 두 개 : 뒤쪽은 메인 컬러로, 좌우 뒤집어 오른쪽 위에 */
+.s6__icon--talk img {
+  position: absolute;
+  width: auto;
+  height: auto;
+}
+.s6__talk-back {
+  top: 0;
+  right: -0.06em;
+  width: 0.7em !important;
+  transform: scaleX(-1);
+  filter: hue-rotate(-95deg) saturate(1.6) brightness(1.02);
+}
+.s6__talk-front {
+  left: -0.04em;
+  bottom: 0;
+  width: 0.8em !important;
+}
+
+/* 달력 + 분홍 점 (파란 칸 자리) */
+.s6__dot {
+  position: absolute;
+  left: 62.2%;
+  top: 55.5%;
+  width: 13%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3c6 0%, #f2668b 75%);
+  box-shadow: 0 0 0 0.012em #e6e0ee;
+}
+
+/* P 코인 : 동전 가운데 그림을 같은 색 면으로 덮고 P */
+.s6__coin-face {
+  position: absolute;
+  inset: 17%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ee9c47 0%, #e99645 100%);
+  font-family: var(--font-title);
+  font-size: 0.46em;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffc545;
+  text-shadow: 0 0.03em 0 rgba(200, 110, 30, 0.45);
+  padding-top: 0.06em;
+}
+
+/* ===== 섹션 7 : [ ] → [ 큐레이션 핏 ] → [ 큐핏 ] =====
+   시안처럼 밝은 회색 바탕 + 검은 굵은 글씨. 괄호는 시안 모양(굵은 각진 괄호)대로 CSS로 그림
+   크기 기준 : 1em = 글자 크기 (1920 시안에서 약 144px) */
+.s7 {
+  --fill: 100;       /* 파스텔이 아래에서 차오른 높이(%) : -35 = 전부 네이비, 100 = 전부 파스텔 (스크롤에 따라 JS가 바꿈) */
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px;
+  background: #0f1a22;   /* 섹션 6과 이어지는 네이비 */
+  color: var(--text);
+}
+
+/* 섹션 1·2와 같은 파스텔 막 : 섹션 2→3과 반대로, 아래쪽부터 차올라 네이비를 위로 밀어냄 */
+.s7::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 45% at 4% 2%,   rgba(109, 231, 232, 0.70) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(45% 40% at 88% 4%,  rgba(189, 253, 192, 0.55) 0%, rgba(189, 253, 192, 0) 70%),
+    radial-gradient(55% 55% at 96% 92%, rgba(240, 189, 195, 0.75) 0%, rgba(240, 189, 195, 0) 70%),
+    radial-gradient(50% 50% at 12% 85%, rgba(189, 253, 192, 0.60) 0%, rgba(189, 253, 192, 0) 70%),
+    linear-gradient(180deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%)   /* 위→아래만 : 섹션 9와 경계 색이 높이와 상관없이 같음 */;
+  background-repeat: no-repeat;   /* 배율 때문에 경계가 소수점에 걸려도 맨 아래 줄 색이 위로 비치지 않게 */
+  -webkit-mask-image: linear-gradient(0deg, #000 calc(var(--fill) * 1%), transparent calc((var(--fill) + 35) * 1%));
+  mask-image: linear-gradient(0deg, #000 calc(var(--fill) * 1%), transparent calc((var(--fill) + 35) * 1%));
+  pointer-events: none;
+}
+
+/* 섹션 6→7 경계 : 화면 배율에서 생기는 1px 틈을 6 아래쪽에서 덮음 */
+.s6::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 6px;
+  background: #0f1a22;
+  pointer-events: none;
+}
+
+/* 반원 눈금 : 섹션 전체를 덮는 SVG (스토리보드 좌표 그대로, 화면 비율이 달라도 가운데 맞춤) */
+.s7__dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.s7__tick {
+  stroke: var(--main);   /* 메인 컬러 눈금 */
+  stroke-width: 3;
+  stroke-linecap: butt;
+}
+.s7__tick--major {
+  stroke-width: 4.5;   /* 5칸마다 긴 눈금 */
+}
+
+.s7__word {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-title);
+  font-size: clamp(48px, 7.5vw, 144px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 각진 괄호 : 세로획 + 위·아래 짧은 가로획 */
+.s7__br {
+  flex-shrink: 0;
+  width: 0.27em;
+  height: 0.82em;
+  border: 0.14em solid currentColor;
+}
+.s7__br--l { border-right: 0; margin-right: 0.3em; }
+.s7__br--r { border-left: 0;  margin-left: 0.3em; }
+
+/* ===== 섹션 8 : 섹션 7 화면 안에서 이어짐 (같은 반원 눈금 가운데) =====
+   시안 기준 내용 가운데가 화면 높이의 약 63% 지점 */
+.s8 {
+  position: absolute;
+  left: 50%;
+  top: 63.4%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+
+.s8__title {
+  font-family: var(--font-title);
+  font-size: clamp(32px, 3.1vw, 60px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.s8__title-line {
+  display: block;
+}
+
+.s8__sub {
+  margin-top: clamp(20px, 1.9vw, 36px);
+  font-size: clamp(16px, 1.45vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-sub);
+}
+
+/* 시작하기 버튼 : 메인 컬러 판 + 네이비 글씨 */
+.s8__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(24px, 2vw, 40px);
+  min-width: clamp(150px, 9.5vw, 182px);
+  height: clamp(52px, 3.5vw, 67px);
+  padding: 0 32px;
+  border-radius: 12px;
+  background: var(--main);
+  font-size: clamp(16px, 1.05vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ===== 섹션 9 : FAQ =====
+   배경 : 섹션 7 파스텔 막을 위아래로 뒤집은 그라데이션 → 섹션 7 맨 아래와 색이 이어짐
+   시안 기준 목록 폭 약 890px, 질문 사이 구분선 */
+.s9 {
+  position: relative;
+  min-height: 100vh;
+  margin-top: -2px;   /* 앞 화면(섹션 7·8)과 2px 겹쳐 배율에 따른 1px 틈을 막음 (경계 색이 같아 겹친 티 안 남) */
+  padding: clamp(120px, 10.4vw, 200px) 16px clamp(120px, 10vw, 190px);   /* 위 여백 넉넉하게 (사용자 요청) */
+  background:
+    radial-gradient(55% 45% at 4% 98%,  rgba(109, 231, 232, 0.70) 0%, rgba(109, 231, 232, 0) 70%),
+    radial-gradient(45% 40% at 88% 96%, rgba(189, 253, 192, 0.55) 0%, rgba(189, 253, 192, 0) 70%),
+    radial-gradient(55% 55% at 96% 8%,  rgba(240, 189, 195, 0.75) 0%, rgba(240, 189, 195, 0) 70%),
+    radial-gradient(50% 50% at 12% 15%, rgba(189, 253, 192, 0.60) 0%, rgba(189, 253, 192, 0) 70%),
+    linear-gradient(0deg, #f4fefe 0%, #f7fff8 50%, #fff6f7 100%);
+  background-repeat: no-repeat;   /* 배율 때문에 경계가 소수점에 걸려도 맨 아래 줄 색이 위로 비치지 않게 */
+}
+
+.s9__title {
+  font-family: var(--font-title);
+  font-size: clamp(64px, 7vw, 136px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--text);
+}
+
+.s9__list {
+  max-width: 890px;
+  margin: clamp(64px, 6vw, 115px) auto 0;
+}
+
+.s9__item {
+  border-bottom: 2px solid var(--text);
+}
+
+.s9__head {
+  font: inherit;
+}
+
+/* 질문 줄 : 번호 — 질문 ……… 꺾쇠 */
+.s9__q {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  width: 100%;
+  padding: clamp(24px, 1.75vw, 33px) 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.25vw, 24px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.s9__dash {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.s9__q-text {
+  flex: 1;
+}
+
+/* 꺾쇠 : 닫힘 ∨ / 열림 ∧ */
+.s9__chev {
+  flex-shrink: 0;
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0 0.4em 0.3em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+.s9__item.is-open .s9__chev {
+  transform: translateY(0.3em) rotate(-135deg);
+}
+
+/* 답변 : 높이 0 ↔ 내용 높이로 부드럽게 열고 닫힘 */
+.s9__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.s9__item.is-open .s9__a {
+  grid-template-rows: 1fr;
+}
+
+.s9__a-inner {
+  overflow: hidden;
+}
+
+.s9__a-inner p {
+  padding: 0 2.2em clamp(28px, 2.1vw, 40px) 0;
+  font-size: clamp(16px, 1.15vw, 22px);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+}
+
+/* 괄호 사이 글자 : JS가 폭을 0 → 전체로 펼치고, '레이션 ' 부분을 다시 접음 */
+.s7__inner,
+.s7__mid {
+  display: inline-block;
+  overflow: hidden;
+  white-space: pre;
+  vertical-align: top;
+}
+
+/* =========================================================
+   반응형
+   PC (1280px~)      : 위 기본값 (1920 시안 비례)
+   태블릿 (768~1279) : 아래 값
+   모바일 (~767)     : 아래 값
+   ========================================================= */
+
+/* ----- 태블릿 ----- */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .s1 { padding: 100px 32px; }
+  .s1__title { font-size: clamp(52px, 6.2vw, 72px); }
+  .s1__sub { margin-top: 32px; font-size: 20px; }
+  .s1__pains { margin-top: 80px; }
+  .s1__pain { font-size: 28px; }
+
+  .s2 { padding: 100px 32px 140px; }
+  .s2__title { font-size: 32px; }
+  .s2__stats {
+    margin-top: 72px;
+    grid-template-columns: repeat(3, minmax(0, 260px));
+  }
+  .s2__label { font-size: 17px; }
+  .s2__value { margin-top: 8px; font-size: clamp(56px, 7vw, 80px); }
+
+  /* 섹션 4(줄자 카드) : 무대는 JS가 크게 키우고, 섹션 안에서 세로 가운데 */
+  .s4 { display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+}
+
+/* ----- 태블릿 세로·작은 태블릿 (~1023) : 섹션 6 카드 2칸 ----- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .s6__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+  .s6__item { height: 240px; }
+}
+
+/* ----- 모바일 ----- */
+@media (max-width: 767px) {
+  .s1 { padding: 80px 20px; }
+  .s1__title { font-size: clamp(26px, 7.6vw, 40px); }
+  .s1__sub { margin-top: 20px; font-size: 16px; }
+  .s1__pains { margin-top: 56px; }
+  .s1__pain { font-size: clamp(17px, 4.8vw, 22px); }
+
+  .s2 { padding: 80px 20px 100px; }
+  .s2__title { font-size: clamp(22px, 6vw, 28px); }
+  .s2__stats { margin-top: 48px; }
+  .s2__label { font-size: 15px; }
+  .s2__value { margin-top: 6px; font-size: clamp(44px, 12vw, 56px); }
+
+  /* 섹션 3 : 태그 더미를 제목 아래로 (모바일은 물리 효과 없이 정적 더미) */
+  .s3 { height: auto; min-height: 100vh; padding: 120px 12px 48px; }
+  .s3__title { font-size: clamp(22px, 6vw, 28px); }
+  .s3__pile:not(.is-physics) { position: static; margin-top: 48px; padding: 0; }
+  .s3__tag { font-size: 12px; }
+
+  /* 섹션 4(줄자 카드) : 무대는 JS가 폭에 맞춰 더 크게 키우고 가운데 정렬, 섹션 안에서 세로 가운데 */
+  .s4 { display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+  .s4__card-title { font-size: 44px; }     /* 무대 단위 (화면에선 약 0.35배) */
+  .s4__card-desc { font-size: 26px; }
+  .s4__card-icon { width: 120px; height: 120px; }
+
+  /* 섹션 6 : 2칸, 카드 뒷면 설명은 줄바꿈(br) 대신 자연스럽게 */
+  .s6 { padding: 48px 16px 96px; }
+  .s6__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .s6__item { height: 200px; }
+  .s6__front, .s6__back { padding: 16px 14px; border-radius: 20px; }
+  .s6__icon { font-size: 64px; margin-bottom: 16px; }
+  .s6__name { font-size: 17px; }
+  .s6__desc { font-size: 14px; line-height: 1.55; }
+  .s6__desc br { display: none; }
+
+  /* 섹션 7·8 : 반원 눈금을 화면 폭에 맞춰 위쪽 무지개처럼, 섹션 8 내용은 그 아래
+     (JS가 모바일에서 viewBox를 반원 둘레만 남기도록 잘라 줌 : 1620 × 830) */
+  .s7__dial { inset: auto; left: 50%; top: 52%; width: 92vw; height: auto; transform: translate(-50%, -97%); }
+  .s7__tick { stroke-width: 7; }
+  .s7__tick--major { stroke-width: 10; }
+  .s7__word { font-size: clamp(36px, 11vw, 48px); }
+  .s8 { top: calc(52% + 28px); transform: translate(-50%, 0); }
+  .s8__title { font-size: clamp(26px, 8vw, 34px); }
+  .s8__sub { font-size: 15px; }
+
+  /* 섹션 9 : FAQ */
+  .s9 { padding: 96px 16px 96px; }
+  .s9__q { gap: 0.5em; }
+  .s9__a-inner p { padding-right: 0; }
+}

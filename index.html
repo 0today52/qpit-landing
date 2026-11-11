@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>큐핏 — 구독료 관리</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 섹션 1 : 인트로 -->
+  <section class="s1" id="s1">
+    <div class="s1__inner">
+      <h1 class="s1__title">
+        <span class="s1__title-line">구독료가 수입보다</span>
+        <span class="s1__title-line">먼저 나가고 있지 않나요?</span>
+      </h1>
+      <p class="s1__sub">구독료 관리 큐핏이 도와드립니다</p>
+
+      <ul class="s1__pains">
+        <li class="s1__pain is-active">
+          <span class="s1__pain-text">체험만 하려다 1년이나 구독했어요</span>
+          <img class="s1__pain-icon" src="img/emoji/money_with_wings.png" alt="" width="88" height="88">
+        </li>
+        <li class="s1__pain">
+          <span class="s1__pain-text">지금 구독이 몇 개인지 모르겠어요</span>
+          <img class="s1__pain-icon" src="img/emoji/thinking_face.png" alt="" width="88" height="88">
+        </li>
+        <li class="s1__pain">
+          <span class="s1__pain-text">개인용과 업무용을 따로 보고 싶어요</span>
+          <img class="s1__pain-icon" src="img/emoji/card_index_dividers.png" alt="" width="88" height="88">
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 섹션 2 : 문제 수치 -->
+  <section class="s2" id="s2">
+    <div class="s2__inner">
+      <h2 class="s2__title">
+        <span class="s2__title-line">AI 활용은 늘어나고,</span>
+        <span class="s2__title-line">구독 비용은 <span class="s2__hl"><span class="s2__hl-bg" aria-hidden="true"></span><span class="s2__hl-text">부담이 됩니다</span></span></span>
+      </h2>
+
+      <ul class="s2__stats">
+        <li class="s2__stat">
+          <p class="s2__label">툴 2개 이상 사용</p>
+          <p class="s2__value"><span class="s2__num">60</span><span class="s2__unit">%</span></p>
+        </li>
+        <li class="s2__stat">
+          <p class="s2__label">1인당 연간 구독료</p>
+          <p class="s2__value"><span class="s2__num">48</span><span class="s2__unit">만원</span></p>
+        </li>
+        <li class="s2__stat">
+          <p class="s2__label">드론 작업 실적</p>
+          <p class="s2__value"><span class="s2__num">38</span><span class="s2__unit">%</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 섹션 3 : 수많은 구독 서비스 -->
+  <section class="s3" id="s3">
+    <h2 class="s3__title">
+      <span class="s3__title-line">매달 결제하는</span>
+      <span class="s3__title-line"><em class="s3__em">수많은 구독 서비스</em><span class="s3__tail">를 한눈에</span></span>
+    </h2>
+
+    <!-- 구독 서비스 태그 더미 : 외곽선 알약 안에 로고 + 서비스명만
+         -->
+    <ul class="s3__pile" aria-label="구독 서비스 예시">
+      <li class="s3__tag" style="--r:-4deg"><img class="s3__tag-logo" src="img/logos/main/netflix.svg" alt=""><span class="s3__tag-name">넷플릭스</span></li>
+      <li class="s3__tag" style="--r:3deg"><img class="s3__tag-logo" src="img/logos/main/chatgpt.svg" alt=""><span class="s3__tag-name">ChatGPT</span></li>
+      <li class="s3__tag" style="--r:-2deg"><img class="s3__tag-logo" src="img/logos/main/tving.svg" alt=""><span class="s3__tag-name">티빙</span></li>
+      <li class="s3__tag" style="--r:6deg"><img class="s3__tag-logo" src="img/logos/main/notion.svg" alt=""><span class="s3__tag-name">Notion</span></li>
+      <li class="s3__tag" style="--r:-7deg"><img class="s3__tag-logo" src="img/logos/main/spotify.svg" alt=""><span class="s3__tag-name">스포티파이</span></li>
+      <li class="s3__tag" style="--r:2deg"><img class="s3__tag-logo" src="img/logos/main/claude.svg" alt=""><span class="s3__tag-name">Claude</span></li>
+      <li class="s3__tag" style="--r:-3deg"><img class="s3__tag-logo" src="img/logos/main/disney-plus.svg" alt=""><span class="s3__tag-name">디즈니+</span></li>
+      <li class="s3__tag" style="--r:5deg"><img class="s3__tag-logo" src="img/logos/main/figma.svg" alt=""><span class="s3__tag-name">Figma</span></li>
+      <li class="s3__tag" style="--r:-1deg"><img class="s3__tag-logo" src="img/logos/main/coupang-play.svg" alt=""><span class="s3__tag-name">쿠팡플레이</span></li>
+      <li class="s3__tag" style="--r:8deg"><img class="s3__tag-logo" src="img/logos/main/gemini.svg" alt=""><span class="s3__tag-name">Gemini</span></li>
+      <li class="s3__tag" style="--r:-6deg"><img class="s3__tag-logo" src="img/logos/main/youtube.svg" alt=""><span class="s3__tag-name">유튜브 프리미엄</span></li>
+      <li class="s3__tag" style="--r:3deg"><img class="s3__tag-logo" src="img/logos/main/canva.svg" alt=""><span class="s3__tag-name">Canva</span></li>
+      <li class="s3__tag" style="--r:-9deg"><img class="s3__tag-logo" src="img/logos/main/wavve.png" alt=""><span class="s3__tag-name">웨이브</span></li>
+      <li class="s3__tag" style="--r:4deg"><img class="s3__tag-logo" src="img/logos/main/slack.svg" alt=""><span class="s3__tag-name">Slack</span></li>
+      <li class="s3__tag" style="--r:-2deg"><img class="s3__tag-logo" src="img/logos/main/apple-music.svg" alt=""><span class="s3__tag-name">애플 뮤직</span></li>
+      <li class="s3__tag" style="--r:7deg"><img class="s3__tag-logo" src="img/logos/main/adobe-cc.svg" alt=""><span class="s3__tag-name">Adobe CC</span></li>
+      <li class="s3__tag" style="--r:-5deg"><img class="s3__tag-logo" src="img/logos/main/watcha.png" alt=""><span class="s3__tag-name">왓챠</span></li>
+      <li class="s3__tag" style="--r:2deg"><img class="s3__tag-logo" src="img/logos/main/perplexity.svg" alt=""><span class="s3__tag-name">Perplexity</span></li>
+      <li class="s3__tag" style="--r:-8deg"><img class="s3__tag-logo" src="img/logos/main/coupang.svg" alt=""><span class="s3__tag-name">쿠팡 와우</span></li>
+      <li class="s3__tag" style="--r:5deg"><img class="s3__tag-logo" src="img/logos/main/ms365.svg" alt=""><span class="s3__tag-name">MS 365</span></li>
+      <li class="s3__tag" style="--r:-4deg"><img class="s3__tag-logo" src="img/logos/main/melon.png" alt=""><span class="s3__tag-name">멜론</span></li>
+      <li class="s3__tag" style="--r:3deg"><img class="s3__tag-logo" src="img/logos/main/zoom.svg" alt=""><span class="s3__tag-name">Zoom</span></li>
+      <li class="s3__tag" style="--r:-2deg"><img class="s3__tag-logo" src="img/logos/main/baemin.svg" alt=""><span class="s3__tag-name">배민클럽</span></li>
+      <li class="s3__tag" style="--r:6deg"><img class="s3__tag-logo" src="img/logos/main/google-one.svg" alt=""><span class="s3__tag-name">Google One</span></li>
+      <li class="s3__tag" style="--r:-7deg"><img class="s3__tag-logo" src="img/logos/main/youtube-music.svg" alt=""><span class="s3__tag-name">유튜브 뮤직</span></li>
+      <li class="s3__tag" style="--r:2deg"><img class="s3__tag-logo" src="img/logos/main/midjourney.svg" alt=""><span class="s3__tag-name">Midjourney</span></li>
+      <li class="s3__tag" style="--r:-3deg"><img class="s3__tag-logo" src="img/logos/main/apple-tv.svg" alt=""><span class="s3__tag-name">애플 TV+</span></li>
+      <li class="s3__tag" style="--r:5deg"><img class="s3__tag-logo" src="img/logos/main/dropbox.svg" alt=""><span class="s3__tag-name">Dropbox</span></li>
+      <li class="s3__tag" style="--r:-1deg"><img class="s3__tag-logo" src="img/logos/main/flo.svg" alt=""><span class="s3__tag-name">플로</span></li>
+      <li class="s3__tag" style="--r:8deg"><img class="s3__tag-logo" src="img/logos/main/github-copilot.svg" alt=""><span class="s3__tag-name">GitHub Copilot</span></li>
+      <li class="s3__tag" style="--r:-6deg"><img class="s3__tag-logo" src="img/logos/main/naver.svg" alt=""><span class="s3__tag-name">네이버플러스 멤버십</span></li>
+      <li class="s3__tag" style="--r:3deg"><img class="s3__tag-logo" src="img/logos/main/miro.svg" alt=""><span class="s3__tag-name">Miro</span></li>
+      <li class="s3__tag" style="--r:-9deg"><img class="s3__tag-logo" src="img/logos/main/laftel-icon.png" alt=""><span class="s3__tag-name">라프텔</span></li>
+      <li class="s3__tag" style="--r:4deg"><img class="s3__tag-logo" src="img/logos/main/cursor.svg" alt=""><span class="s3__tag-name">Cursor</span></li>
+      <li class="s3__tag" style="--r:-2deg"><img class="s3__tag-logo" src="img/logos/main/vibe.svg" alt=""><span class="s3__tag-name">바이브</span></li>
+      <li class="s3__tag" style="--r:7deg"><img class="s3__tag-logo" src="img/logos/main/grammarly.svg" alt=""><span class="s3__tag-name">Grammarly</span></li>
+      <li class="s3__tag" style="--r:-5deg"><img class="s3__tag-logo" src="img/logos/main/millie.svg" alt=""><span class="s3__tag-name">밀리의서재</span></li>
+      <li class="s3__tag" style="--r:2deg"><img class="s3__tag-logo" src="img/logos/main/framer.svg" alt=""><span class="s3__tag-name">Framer</span></li>
+      <li class="s3__tag" style="--r:-8deg"><img class="s3__tag-logo" src="img/logos/main/discord.svg" alt=""><span class="s3__tag-name">디스코드 니트로</span></li>
+      <li class="s3__tag" style="--r:5deg"><img class="s3__tag-logo" src="img/logos/main/evernote.svg" alt=""><span class="s3__tag-name">Evernote</span></li>
+      <li class="s3__tag" style="--r:-4deg"><img class="s3__tag-logo" src="img/logos/main/genie-icon.png" alt=""><span class="s3__tag-name">지니뮤직</span></li>
+      <li class="s3__tag" style="--r:3deg"><img class="s3__tag-logo" src="img/logos/main/linear.svg" alt=""><span class="s3__tag-name">Linear</span></li>
+      <li class="s3__tag" style="--r:-2deg"><img class="s3__tag-logo" src="img/logos/main/twitch.svg" alt=""><span class="s3__tag-name">트위치</span></li>
+      <li class="s3__tag" style="--r:6deg"><img class="s3__tag-logo" src="img/logos/main/todoist.svg" alt=""><span class="s3__tag-name">Todoist</span></li>
+      <li class="s3__tag" style="--r:-7deg"><img class="s3__tag-logo" src="img/logos/main/ridi.png" alt=""><span class="s3__tag-name">리디</span></li>
+      <li class="s3__tag" style="--r:2deg"><img class="s3__tag-logo" src="img/logos/main/icloud.svg" alt=""><span class="s3__tag-name">iCloud+</span></li>
+      <li class="s3__tag" style="--r:-3deg"><img class="s3__tag-logo" src="img/logos/main/duolingo.svg" alt=""><span class="s3__tag-name">듀오링고</span></li>
+    </ul>
+  </section>
+
+  <!-- 섹션 5 : 한곳에 모아 관리 -->
+  <section class="s5" id="s5">
+    <h2 class="s5__title">
+      <span class="s5__title-line">흩어진 구독 정보를</span>
+      <span class="s5__title-line">테마별로 한곳에 모아</span>
+      <span class="s5__title-line">하나로 간편하게 관리하세요</span>
+    </h2>
+  </section>
+
+  <!-- 섹션 4 : 구독 서비스 종류 카드 6장 + 줄자 띠 (디자인·인터랙션 전, 구조만)
+       좌표는 시안 2000x893 기준, 화면 폭에 맞춰 통째로 축소 -->
+  <section class="s4" id="s4">
+    <div class="s4__wrap">
+      <div class="s4__stage">
+
+        <!-- 카드 6장 : 원통 모양으로 둘러 배치. 줄자 띠는 JS가 같은 원통 안에 조각들로 만듦 -->
+        <div class="s4__ring">
+          <article class="s4__card">
+            <img class="s4__card-icon" src="img/emoji/popcorn.png" alt="">
+            <h3 class="s4__card-title">OTT</h3>
+            <p class="s4__card-desc">넷플릭스 · 티빙 · 디즈니+ · 쿠팡플레이 · 웨이브</p>
+          </article>
+          <article class="s4__card">
+            <img class="s4__card-icon" src="img/emoji/headphone.png" alt="">
+            <h3 class="s4__card-title">음악</h3>
+            <p class="s4__card-desc">멜론 · 스포티파이 · 유튜브 뮤직 · 지니 · 플로</p>
+          </article>
+          <article class="s4__card">
+            <img class="s4__card-icon" src="img/emoji/laptop.png" alt="">
+            <h3 class="s4__card-title">작업툴</h3>
+            <p class="s4__card-desc">ChatGPT · Claude · Notion · Figma · Adobe CC</p>
+          </article>
+          <article class="s4__card">
+            <img class="s4__card-icon" src="img/emoji/books.png" alt="">
+            <h3 class="s4__card-title">독서·학습</h3>
+            <p class="s4__card-desc">밀리의서재 · 리디 · 윌라 · 듀오링고 · 클래스101</p>
+          </article>
+          <article class="s4__card">
+            <img class="s4__card-icon" src="img/emoji/shopping_cart.png" alt="">
+            <h3 class="s4__card-title">생활</h3>
+            <p class="s4__card-desc">쿠팡 와우 · 배민클럽 · 네이버플러스 · 컬리멤버스</p>
+          </article>
+          <article class="s4__card">
+            <img class="s4__card-icon" src="img/emoji/puzzle_piece.png" alt="">
+            <h3 class="s4__card-title">기타</h3>
+            <p class="s4__card-desc">iCloud+ · Google One · Dropbox · 디스코드 니트로</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 6 : 기능 8가지 -->
+  <section class="s6" id="s6">
+    <ul class="s6__grid">
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon"><img src="img/emoji/briefcase.png" alt=""></span>
+          <h3 class="s6__name">공과사 구분</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">작업용 툴과 생활 구독을<br>나눠 각각의 합계를<br>보여줘요</p>
+        </div>
+      </li>
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon"><img src="img/emoji/bullseye.png" alt=""></span>
+          <h3 class="s6__name">분야별 추천</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">뷰티 · 여행 · 게임 등<br>내 분야에 꼭 맞는<br>구독 조합을 추천해요</p>
+        </div>
+      </li>
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon s6__icon--bell"><img src="img/emoji/bell.png" alt=""><span class="s6__badge" aria-hidden="true">1</span></span>
+          <h3 class="s6__name">하루 전 알림</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">무료체험 종료·결제일 하루 전,<br>카카오톡이나 메일로 알려요.</p>
+        </div>
+      </li>
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon s6__icon--talk"><img class="s6__talk-back" src="img/emoji/speech_balloon.png" alt=""><img class="s6__talk-front" src="img/emoji/speech_balloon.png" alt=""></span>
+          <h3 class="s6__name">커뮤니티</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">크리에이터끼리 툴 후기와<br>구독 꿀팁을 나눠요.</p>
+        </div>
+      </li>
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon"><img src="img/emoji/broken_heart.png" alt=""></span>
+          <h3 class="s6__name">해지 가이드</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">서비스별 해지 방법을 안내하고<br>해지 페이지로 바로 연결해요.</p>
+        </div>
+      </li>
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon"><img src="img/emoji/bar_chart.png" alt=""></span>
+          <h3 class="s6__name">월간 리포트</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">이번 달 쓴 금액과<br>구독 개수를<br>한눈에 정리해 드려요.</p>
+        </div>
+      </li>
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon s6__icon--cal"><img src="img/emoji/spiral_calendar.png" alt=""><span class="s6__dot" aria-hidden="true"></span></span>
+          <h3 class="s6__name">결제 캘린더</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">이번 달 결제일과<br>체험 종료일을<br>달력 한 장으로 확인해요.</p>
+        </div>
+      </li>
+      <li class="s6__item" tabindex="0">
+        <div class="s6__front">
+          <span class="s6__icon s6__icon--coin"><img src="img/emoji/coin.png" alt=""><span class="s6__coin-face" aria-hidden="true">P</span></span>
+          <h3 class="s6__name">포인트</h3>
+        </div>
+        <div class="s6__back">
+          <p class="s6__desc">구독 서비스를 둘러보면<br>포인트가 쌓이고,<br>현금처럼 쓸 수 있어요.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 섹션 7 : [ ] → [ 큐레이션 핏 ] → [ 큐핏 ]  (스토리보드 섹션7 ~ 인터렉션2까지) -->
+  <section class="s7" id="s7">
+    <!-- 인터렉션3~4 : 글자 위 반원 눈금 (JS가 눈금 57개를 그림, 스토리보드 2000×1125 좌표) -->
+    <svg class="s7__dial" viewBox="0 0 2000 1125" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <h2 class="s7__word" aria-label="큐레이션 핏, 큐핏">
+      <span class="s7__br s7__br--l" aria-hidden="true"></span>
+      <span class="s7__inner" aria-hidden="true"><span class="s7__q">큐</span><span class="s7__mid">레이션 </span><span class="s7__fit">핏</span></span>
+      <span class="s7__br s7__br--r" aria-hidden="true"></span>
+    </h2>
+
+    <!-- 섹션 8 : 섹션 7과 같은 화면(같은 반원 눈금)에서 이어짐 — 눈금이 다 그려지면 [ 큐핏 ] 대신 나타남 -->
+    <div class="s8" id="s8">
+      <h2 class="s8__title">
+        <span class="s8__title-line">당신의 구독료도</span>
+        <span class="s8__title-line"><span class="s8__hl"><span class="s8__hl-bg" aria-hidden="true"></span><span class="s8__hl-text">다이어트</span></span>가 필요합니다</span>
+      </h2>
+      <p class="s8__sub">당신이 깜빡해도 큐핏이 먼저 알려드릴게요</p>
+      <a class="s8__btn" href="#">시작하기</a>
+    </div>
+  </section>
+
+  <!-- 섹션 9 : FAQ (시안 섹션9 — 번호 — 질문 / 펼치면 답변, 첫 질문은 펼쳐진 상태) -->
+  <section class="s9" id="s9">
+    <h2 class="s9__title">FAQ</h2>
+    <ul class="s9__list">
+      <li class="s9__item is-open">
+        <h3 class="s9__head">
+          <button class="s9__q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+            <span class="s9__num">01</span><span class="s9__dash" aria-hidden="true">—</span><span class="s9__q-text">큐핏(Q-FIT)은 어떤 서비스인가요?</span><span class="s9__chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="s9__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div class="s9__a-inner"><p>쓰고 있는 구독을 한곳에 모아 이번 달에 얼마가 나가는지, 언제 결제되는지 한눈에 보여주는 서비스예요. 결제일과 무료체험 종료일 전에 먼저 알려드려요. 영상 편집, 디자인, AI 툴처럼 크리에이터가 많이 쓰는 서비스 300개의 요금 정보도 함께 볼 수 있어요. 카드·계좌 연결이 필요 없고, 이용료도 무료예요.</p></div>
+        </div>
+      </li>
+      <li class="s9__item">
+        <h3 class="s9__head">
+          <button class="s9__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+            <span class="s9__num">02</span><span class="s9__dash" aria-hidden="true">—</span><span class="s9__q-text">알림은 언제, 어떻게 오나요?</span><span class="s9__chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="s9__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div class="s9__a-inner"><p>설정에서 고른 시점에 화면 위쪽 🔔 알림 목록에 표시돼요. 당일, 하루 전, 3일 전, 일주일 전 중에서 고를 수 있고, 처음에는 하루 전으로 맞춰져 있어요. 구독마다 알림을 따로 켜고 끌 수도 있어요. 지금은 데모 버전이라 이메일·푸시 알림은 실제로 보내지 않아요.</p></div>
+        </div>
+      </li>
+      <li class="s9__item">
+        <h3 class="s9__head">
+          <button class="s9__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+            <span class="s9__num">03</span><span class="s9__dash" aria-hidden="true">—</span><span class="s9__q-text">구독 결제일을 한눈에 확인할 수 있나요?</span><span class="s9__chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="s9__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div class="s9__a-inner"><p>네! 캘린더에서 날짜별로 어떤 구독이 얼마 결제되는지 바로 보여요. 홈에서는 이번 달 구독료와 지난달 대비 금액도 확인할 수 있고, 통계에서는 줄일 만한 구독도 짚어 드려요.</p></div>
+        </div>
+      </li>
+      <li class="s9__item">
+        <h3 class="s9__head">
+          <button class="s9__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+            <span class="s9__num">04</span><span class="s9__dash" aria-hidden="true">—</span><span class="s9__q-text">업무용과 개인용 구독을 따로 관리할 수 있나요?</span><span class="s9__chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="s9__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div class="s9__a-inner"><p>네! 구독을 추가할 때 '개인'과 '업무' 중 하나를 고르면 돼요. 홈과 통계에서 개인용과 업무용 지출을 나눠서 볼 수 있어요.</p></div>
+        </div>
+      </li>
+      <li class="s9__item">
+        <h3 class="s9__head">
+          <button class="s9__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+            <span class="s9__num">05</span><span class="s9__dash" aria-hidden="true">—</span><span class="s9__q-text">크리에이터가 아니어도 사용할 수 있나요?</span><span class="s9__chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="s9__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div class="s9__a-inner"><p>네, 누구나 쓸 수 있어요! 넷플릭스, 음악, 쇼핑 멤버십처럼 일상에서 쓰는 구독도 똑같이 등록하고 결제일 알림을 받을 수 있어요. 크리에이터가 많이 쓰는 툴 정보가 더 많을 뿐이에요. 디자이너, 마케터, 개발자, 프리랜서를 위한 '직업별 필수 툴'도 볼 수 있어요.</p></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
