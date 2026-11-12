@@ -1189,8 +1189,8 @@ ul { list-style: none; }
   .s4 { display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
 }
 
-/* ----- 태블릿·모바일 (~1279) : 섹션 4(줄자 카드)는 잡고 옆으로 끌어서 돌림 (JS) ----- */
-@media (max-width: 1279px) {
+/* ----- 터치 기기(폰·태블릿) : 섹션 4(줄자 카드)는 잡고 옆으로 끌어서 돌림 (JS) — 창 폭이 아니라 기기 기준 ----- */
+@media (hover: none), (pointer: coarse) {
   .s4__stage { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .s4.is-dragging .s4__stage { cursor: grabbing; }
   .s4__stage img { -webkit-user-drag: none; pointer-events: none; }

@@ -933,7 +933,7 @@ function track(eventName, params) {
       → 6종류가 차례로 가운데에 오고, 나머지는 원 옆·뒤를 따라 돌아감 (뒤쪽에선 카드 뒷면이 보임)
    - 줄자는 카드 원통 바깥을 감싼 하나의 띠로, 카드와 함께 돎
    - 가운데 카드는 12% 크게, 뒤쪽 카드는 어둡게
-   - 태블릿·모바일(~1279) : 스크롤 인터랙션 없이 모인 원통을 손으로 잡고 끌어서 돌림 (사용자 요청)
+   - 태블릿·모바일(터치 기기) : 스크롤 인터랙션 없이 모인 원통을 손으로 잡고 끌어서 돌림 (사용자 요청)
    ========================================================= */
 (function initS4() {
   var section = document.querySelector('#s4');
@@ -1042,11 +1042,16 @@ function track(eventName, params) {
 
   var mm = gsap.matchMedia();
 
-  /* ---------- PC (1280~) : 스크롤 진행 ----------
+  /* 나누는 기준은 창 폭이 아니라 기기 : 마우스 기기(PC)는 창이 좁아도 스크롤 인터랙션, 터치 기기(폰·태블릿)는 끌어서 돌리기
+     (창 폭으로 나눴더니 PC에서 창이 1279px 이하일 때 스크롤 인터랙션이 꺼졌음) */
+  var MQ_MOUSE = '(hover: hover) and (pointer: fine)';
+  var MQ_TOUCH = '(hover: none), (pointer: coarse)';
+
+  /* ---------- PC (마우스 기기) : 스크롤 진행 ----------
      고정 구간 = 모이기(화면 1개 길이) + 여유(화면 0.4개 길이)
      모이기가 끝나는 지점에서 스크롤을 잠그고 → 원통이 한 바퀴 자동으로 돈 뒤 → 잠금 해제
      한 번 돈 뒤에는 다시 돌지 않음 (위로 올라갔다 내려와도) */
-  mm.add('(min-width: 1280px)', function () {
+  mm.add(MQ_MOUSE, function () {
     st.gather = 0; st.spin = 0; render();
 
     var GATHER_LEN = 1;     // 모이기 스크롤 길이 (화면 높이 배수)
@@ -1100,7 +1105,7 @@ function track(eventName, params) {
       }
     });
 
-    return function () {   // 태블릿·모바일로 바뀌면 잠금·이벤트 정리
+    return function () {   // 기기 조건이 바뀌면 잠금·이벤트 정리
       locked = false;
       window.removeEventListener('wheel', blockScroll);
       window.removeEventListener('touchmove', blockScroll);
@@ -1109,11 +1114,11 @@ function track(eventName, params) {
     };
   });
 
-  /* ---------- 태블릿·모바일 (~1279) : 스크롤 인터랙션 없이, 손(마우스)으로 잡고 옆으로 끌어서 돌리기 (사용자 요청)
+  /* ---------- 태블릿·모바일 (터치 기기) : 스크롤 인터랙션 없이, 손(마우스)으로 잡고 옆으로 끌어서 돌리기 (사용자 요청)
      - 처음부터 모인 원통 상태, 고정·스크롤 잠금 없음
      - 끄는 만큼 돌고, 놓으면 던진 속도만큼 조금 더 돈 뒤 가장 가까운 카드가 가운데에 멈춤
      - 위아래로 쓸면 페이지 스크롤 (touch-action: pan-y) */
-  mm.add('(max-width: 1279px)', function () {
+  mm.add(MQ_TOUCH, function () {
     st.gather = 1; st.spin = 0; render();
     var stage = section.querySelector('.s4__stage');
     var DEG_PER_PX = 0.35;           // 화면에서 1px 끌 때 도는 각도
