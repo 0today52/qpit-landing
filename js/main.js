@@ -921,6 +921,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       → 6종류가 차례로 가운데에 오고, 나머지는 원 옆·뒤를 따라 돌아감 (뒤쪽에선 카드 뒷면이 보임)
    - 줄자는 카드 원통 바깥을 감싼 하나의 띠로, 카드와 함께 돎
    - 가운데 카드는 12% 크게, 뒤쪽 카드는 어둡게
+   - 태블릿·모바일(~1279) : 스크롤 인터랙션 없이 모인 원통을 손으로 잡고 끌어서 돌림 (사용자 요청)
    ========================================================= */
 (function initS4() {
   var section = document.querySelector('#s4');
@@ -1027,58 +1028,122 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   render();
   if (reduced) return;   // 모션 줄이기 : 모인 상태 그대로
 
-  /* ---------- 스크롤 진행 ----------
+  var mm = gsap.matchMedia();
+
+  /* ---------- PC (1280~) : 스크롤 진행 ----------
      고정 구간 = 모이기(화면 1개 길이) + 여유(화면 0.4개 길이)
-     모이기가 끝나는 지점에서 스크롤을 잠그고 → 원통이 한 바퀴(한 칸씩 6번) 자동으로 돈 뒤 → 잠금 해제
+     모이기가 끝나는 지점에서 스크롤을 잠그고 → 원통이 한 바퀴 자동으로 돈 뒤 → 잠금 해제
      한 번 돈 뒤에는 다시 돌지 않음 (위로 올라갔다 내려와도) */
-  var GATHER_LEN = 1;     // 모이기 스크롤 길이 (화면 높이 배수)
-  var TAIL_LEN = 0.4;     // 다 돈 뒤 고정이 풀리기까지 여유
-  ScrollTrigger.create({ trigger: section, start: 'top top', end: '+=' + (GATHER_LEN + TAIL_LEN) * 100 + '%', pin: true });
+  mm.add('(min-width: 1280px)', function () {
+    st.gather = 0; st.spin = 0; render();
 
-  // 1) 모이기 : 스크롤에 붙어서, 반동 없이
-  gsap.timeline({
-    scrollTrigger: { trigger: section, start: 'top top', end: '+=' + GATHER_LEN * 100 + '%', scrub: 0.6 },
-    onUpdate: render
-  }).to(st, { gather: 1, duration: 1, ease: 'power2.inOut' }, 0);
+    var GATHER_LEN = 1;     // 모이기 스크롤 길이 (화면 높이 배수)
+    var TAIL_LEN = 0.4;     // 다 돈 뒤 고정이 풀리기까지 여유
+    ScrollTrigger.create({ trigger: section, start: 'top top', end: '+=' + (GATHER_LEN + TAIL_LEN) * 100 + '%', pin: true });
 
-  // 2) 한 바퀴 돌기 : 2초 동안 360° → 처음 카드(OTT)가 다시 가운데
-  var played = false, locked = false, lockY = 0;
+    // 1) 모이기 : 스크롤에 붙어서, 반동 없이
+    gsap.timeline({
+      scrollTrigger: { trigger: section, start: 'top top', end: '+=' + GATHER_LEN * 100 + '%', scrub: 0.6 },
+      onUpdate: render
+    }).to(st, { gather: 1, duration: 1, ease: 'power2.inOut' }, 0);
 
-  function blockScroll(e) { if (locked) e.preventDefault(); }
-  function blockKeys(e) {
-    if (!locked) return;
-    if ([' ', 'Spacebar', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(e.key) !== -1) e.preventDefault();
-  }
-  function holdPosition() { if (locked && Math.abs(window.scrollY - lockY) > 1) window.scrollTo(0, lockY); }   // 스크롤바를 끌어도 제자리
-  window.addEventListener('wheel', blockScroll, { passive: false });
-  window.addEventListener('touchmove', blockScroll, { passive: false });
-  window.addEventListener('keydown', blockKeys);
-  window.addEventListener('scroll', holdPosition);
+    // 2) 한 바퀴 돌기 : 2초 동안 360° → 처음 카드(OTT)가 다시 가운데
+    var played = false, locked = false, lockY = 0;
 
-  function playOnce(y) {
-    played = true;
-    locked = true;
-    lockY = y;
-    window.scrollTo(0, lockY);                 // 빠르게 내려와 지나쳤으면 모인 지점으로 되돌림
-    var tl = gsap.timeline({
-      delay: 0.3,                              // 모이기(scrub) 마무리를 잠깐 기다림
-      onComplete: function () { locked = false; }
-    });
-    // 멈춤 없이 한 바퀴를 2초 동안 부드럽게 (사용자 요청 : 빨리 지나가게)
-    tl.to(st, { spin: -360, duration: 2, ease: 'power2.inOut', onUpdate: render });
-    tl.add(function () { st.spin = 0; render(); });   // 360° = 0° (같은 모습) → 값만 정리
-  }
-
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'top top',
-    end: '+=' + GATHER_LEN * 100 + '%',
-    onLeave: function (self) {
-      if (played) return;
-      // 새로고침 등으로 이미 한참 아래에 있으면 되돌리지 않고 돈 것으로 침
-      if (window.scrollY - self.end > window.innerHeight * 1.5) { played = true; return; }
-      playOnce(self.end);
+    function blockScroll(e) { if (locked) e.preventDefault(); }
+    function blockKeys(e) {
+      if (!locked) return;
+      if ([' ', 'Spacebar', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(e.key) !== -1) e.preventDefault();
     }
+    function holdPosition() { if (locked && Math.abs(window.scrollY - lockY) > 1) window.scrollTo(0, lockY); }   // 스크롤바를 끌어도 제자리
+    window.addEventListener('wheel', blockScroll, { passive: false });
+    window.addEventListener('touchmove', blockScroll, { passive: false });
+    window.addEventListener('keydown', blockKeys);
+    window.addEventListener('scroll', holdPosition);
+
+    function playOnce(y) {
+      played = true;
+      locked = true;
+      lockY = y;
+      window.scrollTo(0, lockY);                 // 빠르게 내려와 지나쳤으면 모인 지점으로 되돌림
+      var tl = gsap.timeline({
+        delay: 0.3,                              // 모이기(scrub) 마무리를 잠깐 기다림
+        onComplete: function () { locked = false; }
+      });
+      // 멈춤 없이 한 바퀴를 2초 동안 부드럽게 (사용자 요청 : 빨리 지나가게)
+      tl.to(st, { spin: -360, duration: 2, ease: 'power2.inOut', onUpdate: render });
+      tl.add(function () { st.spin = 0; render(); });   // 360° = 0° (같은 모습) → 값만 정리
+    }
+
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: '+=' + GATHER_LEN * 100 + '%',
+      onLeave: function (self) {
+        if (played) return;
+        // 새로고침 등으로 이미 한참 아래에 있으면 되돌리지 않고 돈 것으로 침
+        if (window.scrollY - self.end > window.innerHeight * 1.5) { played = true; return; }
+        playOnce(self.end);
+      }
+    });
+
+    return function () {   // 태블릿·모바일로 바뀌면 잠금·이벤트 정리
+      locked = false;
+      window.removeEventListener('wheel', blockScroll);
+      window.removeEventListener('touchmove', blockScroll);
+      window.removeEventListener('keydown', blockKeys);
+      window.removeEventListener('scroll', holdPosition);
+    };
+  });
+
+  /* ---------- 태블릿·모바일 (~1279) : 스크롤 인터랙션 없이, 손(마우스)으로 잡고 옆으로 끌어서 돌리기 (사용자 요청)
+     - 처음부터 모인 원통 상태, 고정·스크롤 잠금 없음
+     - 끄는 만큼 돌고, 놓으면 던진 속도만큼 조금 더 돈 뒤 가장 가까운 카드가 가운데에 멈춤
+     - 위아래로 쓸면 페이지 스크롤 (touch-action: pan-y) */
+  mm.add('(max-width: 1279px)', function () {
+    st.gather = 1; st.spin = 0; render();
+    var stage = section.querySelector('.s4__stage');
+    var DEG_PER_PX = 0.35;           // 화면에서 1px 끌 때 도는 각도
+    var dragging = false, startX = 0, startSpin = 0, lastX = 0, lastT = 0, vel = 0, tween = null;
+
+    function down(e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      if (tween) tween.kill();
+      startX = lastX = e.clientX; startSpin = st.spin; lastT = performance.now(); vel = 0;
+      section.classList.add('is-dragging');
+      if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+    }
+    function move(e) {
+      if (!dragging) return;
+      var now = performance.now(), dt = Math.max(1, now - lastT);
+      vel = vel * 0.6 + ((e.clientX - lastX) / dt) * 0.4;   // px/ms (부드럽게)
+      lastX = e.clientX; lastT = now;
+      st.spin = startSpin + (e.clientX - startX) * DEG_PER_PX;
+      render();
+    }
+    function up() {
+      if (!dragging) return;
+      dragging = false;
+      section.classList.remove('is-dragging');
+      var target = st.spin + vel * 300 * DEG_PER_PX;                // 던진 만큼 더
+      target = Math.round(target / STEP_DEG) * STEP_DEG;            // 가장 가까운 카드가 가운데
+      tween = gsap.to(st, { spin: target, duration: 0.8, ease: 'power3.out', onUpdate: render });
+    }
+    stage.addEventListener('pointerdown', down);
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    stage.addEventListener('lostpointercapture', up);
+
+    return function () {
+      if (tween) tween.kill();
+      stage.removeEventListener('pointerdown', down);
+      stage.removeEventListener('pointermove', move);
+      stage.removeEventListener('pointerup', up);
+      stage.removeEventListener('pointercancel', up);
+      stage.removeEventListener('lostpointercapture', up);
+    };
   });
 })();
 

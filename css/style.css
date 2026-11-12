@@ -997,6 +997,9 @@ ul { list-style: none; }
   position: absolute;
   left: 50%;
   top: 54%;   /* 반원 안쪽, 눈금과 가깝게 (시안 63.4% → 사용자 요청으로 올림) */
+  /* 반원(viewBox 2000×1125, meet)이 어느 화면 비율에서든 같은 자리에 오도록 : 화면 가운데 + 반원 배율 × 43.5
+     → 1920×1080에서는 54%와 같고, 태블릿 세로처럼 반원이 작아져도 반원 안 같은 높이에 옴 */
+  top: calc(50% + min(100vw * 0.02175, 100vh * 0.03867));
   z-index: 1;
   transform: translate(-50%, -50%);
   width: max-content;
@@ -1186,6 +1189,13 @@ ul { list-style: none; }
   .s4 { display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
 }
 
+/* ----- 태블릿·모바일 (~1279) : 섹션 4(줄자 카드)는 잡고 옆으로 끌어서 돌림 (JS) ----- */
+@media (max-width: 1279px) {
+  .s4__stage { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .s4.is-dragging .s4__stage { cursor: grabbing; }
+  .s4__stage img { -webkit-user-drag: none; pointer-events: none; }
+}
+
 /* ----- 태블릿 세로·작은 태블릿 (~1023) : 섹션 6 카드 2칸 ----- */
 @media (min-width: 768px) and (max-width: 1023px) {
   .s6__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
@@ -1237,9 +1247,10 @@ ul { list-style: none; }
   .s7__tick { stroke-width: 7; }
   .s7__tick--major { stroke-width: 10; }
   .s7__word { font-size: clamp(36px, 11vw, 48px); }
-  .s8 { top: calc(52% + 28px); transform: translate(-50%, 0); }
-  .s8__title { font-size: clamp(26px, 8vw, 34px); }
-  .s8__sub { font-size: 15px; }
+  /* 제목은 PC처럼 반원 안(아래쪽, 반원 밑변 = 52% 위), 부제·버튼은 반원 바로 아래 */
+  .s8 { --t: clamp(22px, 7vw, 30px); top: calc(52% - var(--t) * 2.6 - 8px); transform: translate(-50%, 0); }
+  .s8__title { font-size: var(--t); }
+  .s8__sub { margin-top: 30px; font-size: 15px; }
 
   /* 섹션 9 : FAQ */
   .s9 { padding: 96px 16px 96px; }
