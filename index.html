@@ -6,10 +6,24 @@
   <title>큐핏 — 구독료 관리</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <!-- GA4 / GTM : 배포할 때 Google 태그 관리자(또는 GA4) 코드를 여기에 붙여 넣으세요.
-       화면 안의 행동은 js/main.js의 track()이 dataLayer로 보내요 (앱 app/index.html과 같은 방식). -->
+  <!-- GA4 (G-TMPZK6HQ5Q) + 쿠키 사용 안내 — 앱(app/index.html)과 같은 파일을 씀 -->
+  <script src="js/analytics.js"></script>
 </head>
 <body>
+
+  <!-- 헤더 : 로고 + 메뉴(툴 종류 · 기능 종류 · FAQ) + 시작하기 버튼
+       네이비 섹션 위에서는 어두운 판·흰 글씨로 바뀜 (JS) -->
+  <header class="hd" id="hd">
+    <div class="hd__inner">
+      <a class="hd__logo" href="#s1" data-menu="로고">큐핏</a>
+      <nav class="hd__nav" aria-label="주요 메뉴">
+        <a class="hd__link" href="#s4" data-menu="툴 종류">툴 종류</a>
+        <a class="hd__link" href="#s6" data-menu="기능 종류">기능 종류</a>
+        <a class="hd__link" href="#s9" data-menu="FAQ">FAQ</a>
+      </nav>
+      <a class="hd__btn" href="app/">시작하기</a>
+    </div>
+  </header>
 
   <!-- 섹션 1 : 인트로 -->
   <section class="s1" id="s1">

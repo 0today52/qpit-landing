@@ -5,17 +5,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- 이벤트 기록 (GA4 / GTM 설치 시 dataLayer로 전달) ----------
-   앱(app/index.html)의 track()과 같은 형식. 모든 이벤트에 page_type: 'landing' 이 붙음
-   주소 끝에 ?debug_events 를 붙이면 콘솔에도 찍힘 (확인용) */
-var debugEvents = /[?&]debug_events/.test(location.search);
+/* ---------- 이벤트 기록 → GA4 (js/analytics.js 의 qpitTrack) ----------
+   앱(app/index.html)의 track()과 같은 방식. 모든 이벤트에 page_type: 'landing' 이 붙음
+   page_view 는 GA4가 페이지를 열 때 자동으로 보냄
+   주소 끝에 ?debug_events 를 붙이면 GA4 DebugView·콘솔에서 확인 가능 */
 function track(eventName, params) {
-  var data = { event: eventName, page_type: 'landing' };
+  var data = { page_type: 'landing' };
   for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k];
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(data);
-  if (debugEvents && window.console) console.log('[track]', eventName, data);
+  if (window.qpitTrack) window.qpitTrack(eventName, data);
 }
+
+/* 헤더 메뉴로 순간 이동할 때 : 섹션 4(줄자 카드)를 지나쳐도 스크롤 잠금·자동 회전을 하지 않게 표시 */
+var navJumpAt = -10000;
 
 /* =========================================================
    섹션 1
@@ -1099,6 +1100,7 @@ function track(eventName, params) {
       end: '+=' + GATHER_LEN * 100 + '%',
       onLeave: function (self) {
         if (played) return;
+        if (performance.now() - navJumpAt < 1000) { played = true; return; }   // 헤더 메뉴로 건너뛴 경우
         // 새로고침 등으로 이미 한참 아래에 있으면 되돌리지 않고 돈 것으로 침
         if (window.scrollY - self.end > window.innerHeight * 1.5) { played = true; return; }
         playOnce(self.end);
@@ -1338,11 +1340,10 @@ function track(eventName, params) {
 })();
 
 /* =========================================================
-   이벤트 기록 — 화면 보기 · 스크롤 깊이 · 시작하기 버튼 · 기능 카드 보기
-   (인터랙션에는 영향 없음, dataLayer에 쌓기만 함)
+   이벤트 기록 — 섹션 보기 · 스크롤 깊이 · 시작하기 버튼 · 기능 카드 보기
+   (인터랙션에는 영향 없음, GA4로 보내기만 함)
    ========================================================= */
 (function initTracking() {
-  track('page_view', { page_title: document.title });
 
   // 섹션 보기 : 섹션이 화면 가운데 줄을 처음 지날 때 한 번씩
   var SECTION_NAMES = { s1: '인트로', s2: '문제 수치', s3: '구독 서비스 더미', s5: '한곳에 모아 관리', s4: '구독 종류 카드', s6: '기능 8가지', s7: '큐핏 브랜드', s9: 'FAQ' };
@@ -1389,10 +1390,12 @@ function track(eventName, params) {
   }
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // 시작하기 버튼 → 앱으로 이동
-  var startBtn = document.querySelector('.s8__btn');
-  if (startBtn) startBtn.addEventListener('click', function () {
-    track('click_start', { link_url: startBtn.getAttribute('href'), button_text: startBtn.textContent.trim() });
+  // 시작하기 버튼 → 앱으로 이동 (섹션 8 버튼 / 헤더 버튼)
+  [['.s8__btn', 's8'], ['.hd__btn', 'header']].forEach(function (pair) {
+    var btn = document.querySelector(pair[0]);
+    if (btn) btn.addEventListener('click', function () {
+      track('click_start', { location: pair[1], link_url: btn.getAttribute('href'), button_text: btn.textContent.trim() });
+    });
   });
 
   // 기능 카드(섹션 6) 뒷면 보기 : 마우스 올림(0.4초 이상) / 탭 / 키보드 포커스 — 카드마다 처음 한 번
@@ -1418,4 +1421,62 @@ function track(eventName, params) {
       if (kb) send('focus');
     });
   });
+})();
+
+/* =========================================================
+   헤더
+   - 메뉴를 누르면 그 섹션으로 바로 이동 (툴 종류 = 구독 종류 카드 / 기능 종류 = 기능 카드 / FAQ)
+   - 맨 위에서는 투명, 조금 내리면 반투명 판
+   - 헤더 밑이 네이비일 때(섹션 3 네이비 이후 · 5 · 4 · 6 · 7 네이비 부분)는 어두운 판 + 흰 글씨
+   ========================================================= */
+(function initHeader() {
+  var hd = document.getElementById('hd');
+  if (!hd) return;
+
+  // 메뉴 클릭 → 섹션으로 이동
+  Array.prototype.slice.call(hd.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      navJumpAt = performance.now();
+      var y = id === 's1' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, Math.round(y));
+      track('click_nav', { menu: a.getAttribute('data-menu') || a.textContent.trim(), target_section: id });
+    });
+  });
+
+  // 헤더 밑 색 판단
+  var secs = ['s1', 's2', 's3', 's5', 's4', 's6', 's7', 's9']
+    .map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var lastDark = null, lastScrolled = null;
+
+  function isDarkAt(y) {
+    for (var i = 0; i < secs.length; i++) {
+      var el = secs[i], r = el.getBoundingClientRect();
+      if (r.top > y || r.bottom <= y) continue;
+      var id = el.id, o = (y - r.top) / r.height * 100;   // 섹션 맨 위에서 몇 % 지점인지
+      if (id === 's5' || id === 's4' || id === 's6') return true;
+      if (id === 's3') {   // --edge : 위쪽에 남은 파스텔 높이(%)
+        var edge = parseFloat(getComputedStyle(el).getPropertyValue('--edge'));
+        return isNaN(edge) ? false : o > edge;
+      }
+      if (id === 's7') {   // --fill : 아래에서 차오른 파스텔 높이(%)
+        var fill = parseFloat(getComputedStyle(el).getPropertyValue('--fill'));
+        return isNaN(fill) ? false : o < 100 - fill;
+      }
+      return false;
+    }
+    return false;
+  }
+
+  function update() {
+    var dark = isDarkAt(hd.offsetHeight / 2);
+    var scrolled = window.scrollY > 10;
+    if (dark !== lastDark) { hd.classList.toggle('is-dark', dark); lastDark = dark; }
+    if (scrolled !== lastScrolled) { hd.classList.toggle('is-scrolled', scrolled); lastScrolled = scrolled; }
+  }
+  gsap.ticker.add(update);   // 스크롤을 늦게 따라오는 색 변화(scrub)까지 맞추려고 매 프레임 확인
+  update();
 })();

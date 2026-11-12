@@ -6,8 +6,8 @@
   <title>큐핏 · 구독 관리</title>
   <meta name="description" content="계좌·카드 연결 없이, 결제 하루 전에 알려주는 무료 구독 관리 서비스">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <!-- GA4 / GTM: 배포할 때 Google 태그 관리자 코드를 여기에 붙여 넣으세요.
-       화면 안의 행동은 script.js의 track()이 dataLayer로 보내요. -->
+  <!-- GA4 (G-TMPZK6HQ5Q) + 쿠키 사용 안내 — 랜딩페이지와 같은 파일 (배포본 app/index.html 기준 경로) -->
+  <script src="../js/analytics.js"></script>
   <style>
 /* =========================================================
    0. 디자인 변수 (전체 화면 공통)
@@ -4276,10 +4276,14 @@ function getSettings() {
 function setSettings(patch) { store.set(settingsKey(), { ...getSettings(), ...patch }); }
 const leadLabel = () => LEAD_LABEL[getSettings().leadDays];
 
-/* ---------- GA4 이벤트 (GTM 설치 시 dataLayer로 전달) ---------- */
+/* ---------- GA4 이벤트 (../js/analytics.js 의 qpitTrack → GA4) ----------
+   모든 이벤트에 page_type: 'app'. 화면 이동(page_view)은 주소를 /app/<화면> 으로 바꿔 보냄 */
 function track(eventName, params = {}) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: eventName, ...params });
+  const p = { page_type: 'app', ...params };
+  if (eventName === 'page_view' && params.page_path) {
+    p.page_location = location.origin + location.pathname.replace(/\/$/, '') + params.page_path;
+  }
+  if (window.qpitTrack) window.qpitTrack(eventName, p);
 }
 
 /* ---------- 요소 ---------- */
