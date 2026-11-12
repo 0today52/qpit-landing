@@ -1425,7 +1425,7 @@ var navJumpAt = -10000;
 
 /* =========================================================
    헤더
-   - 메뉴를 누르면 그 섹션으로 바로 이동 (툴 종류 = 구독 종류 카드 / 기능 종류 = 기능 카드 / FAQ)
+   - 메뉴를 누르면 그 섹션으로 바로 이동 (구독 서비스 = 섹션 3 서비스 태그 더미 / 큐핏 소개 = 기능 카드 / FAQ)
    - 맨 위에서는 투명, 조금 내리면 반투명 판
    - 섹션 1에선 항상 보이고, 그 아래에선 스크롤을 내리면 위로 숨고 올리면 다시 내려옴 (사용자 요청)
    - 헤더 밑이 네이비일 때(섹션 3 네이비 이후 · 5 · 4 · 6 · 7 네이비 부분)는 어두운 판 + 흰 글씨
@@ -1442,7 +1442,8 @@ var navJumpAt = -10000;
       if (!target) return;
       e.preventDefault();
       navJumpAt = performance.now();
-      var y = id === 's1' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      // 섹션 맨 위보다 2px 더 : 정확히 맨 위에 서면 'top top' 시작 트리거(섹션 3 태그 떨어지기 등)가 안 켜짐
+      var y = id === 's1' ? 0 : target.getBoundingClientRect().top + window.scrollY + 2;
       window.scrollTo(0, Math.round(y));
       lastY = window.scrollY;   // 메뉴로 이동한 건 '내림'으로 치지 않음 (헤더 그대로 보임)
       setHidden(false);
