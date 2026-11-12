@@ -137,7 +137,7 @@ ul { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 80px 16px;
+  padding: clamp(120px, 18.5vh, 200px) 16px 80px;   /* 위 여백 넉넉하게 (헤더 아래 공간, 사용자 요청) */
   text-align: center;
 
   /* 파스텔 홀로그램 그라데이션 배경 (메인·서브·포인트 컬러) */
@@ -1235,6 +1235,13 @@ ul { list-style: none; }
   overflow: hidden;
   white-space: pre;
   vertical-align: top;
+}
+
+/* PC인데 화면 높이가 낮을 때(배율 125%·150% 등) : 위 여백을 늘려도 섹션 1이 한 화면에 들어가도록 안쪽 간격을 줄임 */
+@media (min-width: 1280px) and (max-height: 820px) {
+  .s1 { padding-bottom: 40px; }
+  .s1__sub { margin-top: 3vh; }
+  .s1__pains { margin-top: 6vh; }
 }
 
 /* =========================================================
