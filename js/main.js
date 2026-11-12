@@ -5,6 +5,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- 이벤트 기록 (GA4 / GTM 설치 시 dataLayer로 전달) ----------
+   앱(app/index.html)의 track()과 같은 형식. 모든 이벤트에 page_type: 'landing' 이 붙음
+   주소 끝에 ?debug_events 를 붙이면 콘솔에도 찍힘 (확인용) */
+var debugEvents = /[?&]debug_events/.test(location.search);
+function track(eventName, params) {
+  var data = { event: eventName, page_type: 'landing' };
+  for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k];
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(data);
+  if (debugEvents && window.console) console.log('[track]', eventName, data);
+}
+
 /* =========================================================
    섹션 1
    - 제목 : 로드 시 첫 줄은 한 덩어리, 둘째 줄은 글자 단위로 말랑하게 튀어 오름
@@ -1063,6 +1075,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function playOnce(y) {
       played = true;
+      track('view_category_spin', {});
       locked = true;
       lockY = y;
       window.scrollTo(0, lockY);                 // 빠르게 내려와 지나쳤으면 모인 지점으로 되돌림
@@ -1128,6 +1141,9 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       section.classList.remove('is-dragging');
       var target = st.spin + vel * 300 * DEG_PER_PX;                // 던진 만큼 더
       target = Math.round(target / STEP_DEG) * STEP_DEG;            // 가장 가까운 카드가 가운데
+      var idx = ((Math.round(-target / STEP_DEG) % N) + N) % N;     // 가운데에 오는 카드
+      var t = cards[idx].querySelector('.s4__card-title');
+      track('rotate_category_cards', { center_card: t ? t.textContent.trim() : String(idx) });
       tween = gsap.to(st, { spin: target, duration: 0.8, ease: 'power3.out', onUpdate: render });
     }
     stage.addEventListener('pointerdown', down);
@@ -1285,7 +1301,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* =========================================================
    섹션 9 — FAQ 열고 닫기
-   - 질문을 누르면 답변이 부드럽게 펼쳐지고, 다시 누르면 접힘 (첫 질문은 처음부터 펼쳐짐)
+   - 질문을 누르면 답변이 부드럽게 펼쳐지고, 다시 누르면 접힘 (처음엔 모두 닫힘)
    - 여러 개를 동시에 펼쳐 둘 수 있음
    ========================================================= */
 (function initS9() {
@@ -1299,6 +1315,8 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var open = !item.classList.contains('is-open');
       item.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var num = item.querySelector('.s9__num'), q = item.querySelector('.s9__q-text');
+      track('faq_toggle', { action: open ? 'open' : 'close', faq_number: num ? num.textContent.trim() : '', faq_question: q ? q.textContent.trim() : '' });
     });
   });
 })();
@@ -1311,5 +1329,88 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!window.matchMedia('(hover: none)').matches) return;
   Array.prototype.slice.call(document.querySelectorAll('.s6__item')).forEach(function (item) {
     item.addEventListener('click', function () { item.classList.toggle('is-flipped'); });
+  });
+})();
+
+/* =========================================================
+   이벤트 기록 — 화면 보기 · 스크롤 깊이 · 시작하기 버튼 · 기능 카드 보기
+   (인터랙션에는 영향 없음, dataLayer에 쌓기만 함)
+   ========================================================= */
+(function initTracking() {
+  track('page_view', { page_title: document.title });
+
+  // 섹션 보기 : 섹션이 화면 가운데 줄을 처음 지날 때 한 번씩
+  var SECTION_NAMES = { s1: '인트로', s2: '문제 수치', s3: '구독 서비스 더미', s5: '한곳에 모아 관리', s4: '구독 종류 카드', s6: '기능 8가지', s7: '큐핏 브랜드', s9: 'FAQ' };
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var id = en.target.id;
+        if (!en.isIntersecting || seen[id]) return;
+        seen[id] = true;
+        track('section_view', { section_id: id, section_name: SECTION_NAMES[id] || id });
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    Object.keys(SECTION_NAMES).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  // 마지막 장면(섹션 8 : 다이어트 문구·시작하기 버튼)이 보였을 때 한 번
+  var s8 = document.querySelector('.s8__btn');
+  if (s8) {
+    var s8Seen = false;
+    ScrollTrigger.create({
+      trigger: '#s7', start: 'top top', end: 'bottom bottom',
+      onUpdate: function () {
+        if (s8Seen || parseFloat(getComputedStyle(s8).opacity) < 0.9) return;
+        s8Seen = true;
+        track('section_view', { section_id: 's8', section_name: '구독료 다이어트 · 시작하기' });
+      }
+    });
+  }
+
+  // 스크롤 깊이 : 25 / 50 / 75 / 100 % 처음 도달할 때 한 번씩
+  var depths = [25, 50, 75, 100], reached = {};
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    var pct = (window.scrollY / max) * 100;
+    depths.forEach(function (d) {
+      if (!reached[d] && pct >= d - 0.5) { reached[d] = true; track('scroll_depth', { percent: d }); }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 시작하기 버튼 → 앱으로 이동
+  var startBtn = document.querySelector('.s8__btn');
+  if (startBtn) startBtn.addEventListener('click', function () {
+    track('click_start', { link_url: startBtn.getAttribute('href'), button_text: startBtn.textContent.trim() });
+  });
+
+  // 기능 카드(섹션 6) 뒷면 보기 : 마우스 올림(0.4초 이상) / 탭 / 키보드 포커스 — 카드마다 처음 한 번
+  var cardSeen = {};
+  Array.prototype.slice.call(document.querySelectorAll('.s6__item')).forEach(function (item) {
+    var nameEl = item.querySelector('.s6__name');
+    var name = nameEl ? nameEl.textContent.trim() : '';
+    var timer = null;
+    function send(method) {
+      if (cardSeen[name]) return;
+      cardSeen[name] = true;
+      track('view_feature_card', { feature_name: name, method: method });
+    }
+    item.addEventListener('mouseenter', function () {
+      if (!window.matchMedia('(hover: hover)').matches) return;
+      timer = setTimeout(function () { send('hover'); }, 400);
+    });
+    item.addEventListener('mouseleave', function () { clearTimeout(timer); });
+    item.addEventListener('click', function () { if (window.matchMedia('(hover: none)').matches) send('tap'); });
+    item.addEventListener('focus', function () {   // 키보드(Tab)로 들어왔을 때만 (탭·클릭으로 생긴 포커스는 제외)
+      var kb = true;
+      try { kb = item.matches(':focus-visible'); } catch (e) {}
+      if (kb) send('focus');
+    });
   });
 })();
