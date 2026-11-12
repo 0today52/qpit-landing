@@ -80,3 +80,5 @@ img/아이콘.jpg
 
 # 아티팩트 미리보기용 사본 (폰트 파일 포함) — GitHub에는 안 올림
 qpit/
+# 앱 원본 (배포본은 app/index.html)
+큐핏_수정본.html
