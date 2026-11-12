@@ -1427,6 +1427,7 @@ var navJumpAt = -10000;
    헤더
    - 메뉴를 누르면 그 섹션으로 바로 이동 (툴 종류 = 구독 종류 카드 / 기능 종류 = 기능 카드 / FAQ)
    - 맨 위에서는 투명, 조금 내리면 반투명 판
+   - 섹션 1에선 항상 보이고, 그 아래에선 스크롤을 내리면 위로 숨고 올리면 다시 내려옴 (사용자 요청)
    - 헤더 밑이 네이비일 때(섹션 3 네이비 이후 · 5 · 4 · 6 · 7 네이비 부분)는 어두운 판 + 흰 글씨
    ========================================================= */
 (function initHeader() {
@@ -1443,6 +1444,8 @@ var navJumpAt = -10000;
       navJumpAt = performance.now();
       var y = id === 's1' ? 0 : target.getBoundingClientRect().top + window.scrollY;
       window.scrollTo(0, Math.round(y));
+      lastY = window.scrollY;   // 메뉴로 이동한 건 '내림'으로 치지 않음 (헤더 그대로 보임)
+      setHidden(false);
       track('click_nav', { menu: a.getAttribute('data-menu') || a.textContent.trim(), target_section: id });
     });
   });
@@ -1471,11 +1474,28 @@ var navJumpAt = -10000;
     return false;
   }
 
+  // 보이기·숨기기 : 섹션 1에선 항상 보임 / 그 아래에선 내리면 숨고, 올리면 다시 보임
+  var s2 = document.getElementById('s2');
+  var lastY = window.scrollY, hidden = false;
+  function setHidden(h) {
+    if (h === hidden) return;
+    hidden = h;
+    hd.classList.toggle('is-hidden', h);
+  }
+
   function update() {
     var dark = isDarkAt(hd.offsetHeight / 2);
-    var scrolled = window.scrollY > 10;
+    var y = window.scrollY;
+    var scrolled = y > 10;
     if (dark !== lastDark) { hd.classList.toggle('is-dark', dark); lastDark = dark; }
     if (scrolled !== lastScrolled) { hd.classList.toggle('is-scrolled', scrolled); lastScrolled = scrolled; }
+
+    var inS1 = !s2 || s2.getBoundingClientRect().top > hd.offsetHeight;   // 아직 섹션 1 (고정 구간 포함)
+    var dy = y - lastY;
+    if (inS1 || hd.contains(document.activeElement)) setHidden(false);   // 키보드로 메뉴에 있을 때도 보임
+    else if (dy > 4) setHidden(true);          // 내림 → 숨김
+    else if (dy < -4) setHidden(false);        // 올림 → 보임
+    if (Math.abs(dy) > 4 || inS1) lastY = y;   // 아주 조금 흔들리는 건 무시
   }
   gsap.ticker.add(update);   // 스크롤을 늦게 따라오는 색 변화(scrub)까지 맞추려고 매 프레임 확인
   update();

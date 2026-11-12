@@ -60,8 +60,9 @@ ul { list-style: none; }
   right: 0;
   z-index: 100;
   color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.35s ease;
 }
+.hd.is-hidden { transform: translateY(-100%); }   /* 스크롤 내릴 때 위로 숨김 */
 .hd.is-scrolled {
   background: rgba(255, 255, 255, 0.6);
   -webkit-backdrop-filter: blur(16px);
