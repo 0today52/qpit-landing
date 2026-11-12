@@ -1451,7 +1451,7 @@ var navJumpAt = -10000;
   });
 
   // 헤더 밑 색 판단
-  var secs = ['s1', 's2', 's3', 's5', 's4', 's6', 's7', 's9', 'ft']
+  var secs = ['s1', 's2', 's3', 's5', 's4', 's6', 's7', 's9']
     .map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var lastDark = null, lastScrolled = null;
 
@@ -1460,7 +1460,7 @@ var navJumpAt = -10000;
       var el = secs[i], r = el.getBoundingClientRect();
       if (r.top > y || r.bottom <= y) continue;
       var id = el.id, o = (y - r.top) / r.height * 100;   // 섹션 맨 위에서 몇 % 지점인지
-      if (id === 's5' || id === 's4' || id === 's6' || id === 'ft') return true;   // 푸터도 네이비
+      if (id === 's5' || id === 's4' || id === 's6') return true;
       if (id === 's3') {   // --edge : 위쪽에 남은 파스텔 높이(%)
         var edge = parseFloat(getComputedStyle(el).getPropertyValue('--edge'));
         return isNaN(edge) ? false : o > edge;
