@@ -1228,6 +1228,65 @@ ul { list-style: none; }
   color: var(--text-2);
 }
 
+/* ===== 푸터 : 쿠키 사용 안내 =====
+   네이비 바탕 + 연한 흰 글씨. 문구 왼쪽, 상태·버튼 오른쪽 (모바일은 위아래) */
+.ft {
+  position: relative;
+  background: #0f1a22;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ft__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 40px clamp(16px, 3.1vw, 60px);
+}
+
+.ft__cookie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+
+.qp-slot__text {
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
+
+.qp-slot__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qp-slot__state {
+  margin-right: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.qp-slot__btn {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.qp-slot__btn--ok { background: var(--main); color: var(--text); }
+/* 이미 고른 쪽 표시 : 고른 버튼만 진하게, 다른 쪽은 흐리게 */
+.qp-slot__btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85); }
+.qp-slot__row:has([aria-pressed="true"]) .qp-slot__btn[aria-pressed="false"] { opacity: 0.55; }
+
 /* 괄호 사이 글자 : JS가 폭을 0 → 전체로 펼치고, '레이션 ' 부분을 다시 접음 */
 .s7__inner,
 .s7__mid {
@@ -1344,6 +1403,14 @@ ul { list-style: none; }
 
   /* 섹션 9 : FAQ */
   .s9 { padding: 96px 16px 96px; }
+
+  /* 푸터 : 문구 위, 버튼 아래 꽉 차게 */
+  .ft__inner { padding: 32px 20px 40px; }
+  .ft__cookie { flex-direction: column; align-items: stretch; }
+  .qp-slot__text { font-size: 13px; }
+  .qp-slot__row { flex-wrap: wrap; }
+  .qp-slot__state { flex-basis: 100%; margin: 0 0 4px; }
+  .qp-slot__btn { flex: 1; }
   .s9__q { gap: 0.5em; }
   .s9__a-inner p { padding-right: 0; }
 }

@@ -6,7 +6,7 @@
   <title>큐핏 — 구독료 관리</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <!-- GA4 (G-TMPZK6HQ5Q) + 쿠키 사용 안내 — 앱(app/index.html)과 같은 파일을 씀 -->
+  <!-- GA4 (G-TMPZK6HQ5Q) + 쿠키 사용 안내(푸터) — 앱(app/index.html)과 같은 파일을 씀 -->
   <script src="js/analytics.js"></script>
 </head>
 <body>
@@ -343,6 +343,13 @@
       </li>
     </ul>
   </section>
+
+  <!-- 푸터 : 쿠키 사용 안내 (문구 + 거부/확인 버튼은 js/analytics.js가 넣음, 언제든 바꿀 수 있음) -->
+  <footer class="ft" id="ft">
+    <div class="ft__inner">
+      <div class="ft__cookie" data-cookie-slot role="region" aria-label="쿠키 사용 안내"></div>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
