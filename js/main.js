@@ -1393,8 +1393,19 @@ var navJumpAt = -10000;
   // 시작하기 버튼 → 앱으로 이동 (섹션 8 버튼 / 헤더 버튼)
   [['.s8__btn', 's8'], ['.hd__btn', 'header']].forEach(function (pair) {
     var btn = document.querySelector(pair[0]);
-    if (btn) btn.addEventListener('click', function () {
-      track('click_start', { location: pair[1], link_url: btn.getAttribute('href'), button_text: btn.textContent.trim() });
+    if (btn) btn.addEventListener('click', function (e) {
+      var data = { location: pair[1], link_url: btn.getAttribute('href'), button_text: btn.textContent.trim() };
+      // 새 탭으로 여는 클릭(Ctrl·Cmd·Shift·가운데 버튼)은 그대로 둠
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) { track('click_start', data); return; }
+      // 페이지가 바로 넘어가면 GA4가 이벤트를 못 보내서 사라짐 → 보낸 뒤(최대 0.5초) 이동
+      e.preventDefault();
+      var href = btn.href, gone = false;
+      function go() { if (!gone) { gone = true; location.href = href; } }
+      data.transport_type = 'beacon';
+      data.event_callback = go;
+      data.event_timeout = 500;
+      track('click_start', data);
+      setTimeout(go, 600);   // GA4가 막혀 있어도(광고 차단 등) 이동은 꼭 되게
     });
   });
 
