@@ -32,6 +32,7 @@ var navJumpAt = -10000;
   var items = Array.prototype.slice.call(section.querySelectorAll('.s1__pain'));
   var texts = items.map(function (item) { return item.querySelector('.s1__pain-text'); });
   var icons = items.map(function (item) { return item.querySelector('.s1__pain-icon'); });
+  var lead = section.querySelector('.s1__lead');                 // 부제 "많은 분들이 이런 고민을 하고 있어요"
 
   if (reduced) return; // 모션 줄이기 설정이면 정적인 목록 그대로
 
@@ -142,6 +143,8 @@ var navJumpAt = -10000;
     transformOrigin: '50% 50%'
   });
   gsap.set(icons, { opacity: 0, scale: 0.3 });
+  gsap.set(lead, { autoAlpha: 0, y: 30 });
+
 
   var current = 0;      // 지금 보이는 단계
   var introDone = false;
@@ -196,24 +199,27 @@ var navJumpAt = -10000;
     popActive(activeIndex, 0.12);
   }
 
-  /* 고민 문구 첫 등장 */
-  function playPainIntro() {
+  /* 고민 문구 첫 등장
+     새로고침 등으로 이미 섹션 중간(step)에 있으면 처음부터 그 단계 모습으로 등장
+     (예전엔 0단계로 등장시킨 뒤 바로 그 단계로 옮겨서, 늦게 시작한 등장 트윈이 덮어써 제목이 사라진 채 0단계로 남았음) */
+  function playPainIntro(step) {
+    current = step;
     gsap.to(items, {
-      y: function (i) { return itemState(i, 0).y; },
-      scale: function (i) { return itemState(i, 0).scale; },
+      y: function (i) { return itemState(i, step).y; },
+      scale: function (i) { return itemState(i, step).scale; },
       duration: 0.6,
       ease: 'back.out(2)',
       stagger: 0.09,
       overwrite: 'auto'
     });
     gsap.to(items, {
-      opacity: function (i) { return itemState(i, 0).opacity; },
-      filter: function (i) { return itemState(i, 0).filter; },
+      opacity: function (i) { return itemState(i, step).opacity; },
+      filter: function (i) { return itemState(i, step).filter; },
       duration: 0.3,
       ease: 'power2.out',
       stagger: 0.09
     });
-    popActive(0, 0.22);
+    popActive(step, 0.22);
   }
 
   /* ---------- 등장 타임라인 (로드 시 1회) ---------- */
@@ -231,12 +237,13 @@ var navJumpAt = -10000;
     ],
     stagger: 0.045
   }, 0.15)
-    // 제목이 거의 다 섰을 때 고민 문구가 올라옴
+    // 차례대로 : 제목 → 연결 문구 → 고민 문구 (2026-11-17 사용자 요청, 앞 것이 거의 다 나왔을 때 다음 것이 이어서 올라옴)
+    .to(lead, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.1')
+    .addLabel('pains', '-=0.15')
     .add(function () {
-      playPainIntro();
       introDone = true;
-      goToStep(pendingStep);
-    }, '-=0.25');
+      playPainIntro(pendingStep);
+    }, 'pains');
 
   /* ---------- 스크롤 : 섹션 고정 후 한 문장씩 전환 ---------- */
   ScrollTrigger.create({
@@ -326,14 +333,59 @@ var navJumpAt = -10000;
     }
   }).to(stats, { opacity: 1, duration: 0.5 });
 
-  // PC에서만 섹션을 한 화면 길이만큼 고정
-  gsap.matchMedia().add('(min-width: 1025px)', function () {
+  /* ---------- 마무리 문구 "이제 큐핏이 한 번에 정리해 드릴게요" (2026-11-17 섹션 1에서 옮김) ----------
+     문구가 올라와 자리 잡은 뒤(0.6초) '한 번에'에 메인 컬러 띠가 깔림, 되돌아가면 걷힘 */
+  var close = section.querySelector('.s2__close-text');
+  var closeBg = section.querySelector('.s2__close-bg');
+  var closeShown = false;
+
+  gsap.set(close, { autoAlpha: 0, y: 60 });
+  gsap.set(closeBg, { scaleX: 0, transformOrigin: '0 50%' });
+  var closeHl = gsap.to(closeBg, { scaleX: 1, duration: 0.42, ease: 'power3.inOut', paused: true });
+
+  // fadeOthers : PC(고정 화면)에선 제목·수치가 사라지고 문구가 그 자리(화면 가운데)에 옴
+  function showClose(on, fadeOthers) {
+    if (on === closeShown) return;
+    closeShown = on;
+    if (on) {
+      if (fadeOthers) gsap.to([title, stats], { autoAlpha: 0, duration: 0.5, ease: 'power1.out', overwrite: 'auto' });
+      gsap.to(close, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'back.out(1.2)', overwrite: 'auto' });
+      closeHl.pause().timeScale(1); // timeScale(1)만 하면 되감기 중이던 띠가 바로 앞으로 재생돼 지연이 무시됨
+      gsap.delayedCall(0.7, function () { if (closeShown) closeHl.play(); });
+    } else {
+      if (fadeOthers) gsap.to([title, stats], { autoAlpha: 1, duration: 0.5, ease: 'power1.out', overwrite: 'auto' });
+      gsap.to(close, { autoAlpha: 0, y: 60, duration: 0.4, ease: 'power2.in', overwrite: 'auto' });
+      closeHl.timeScale(1.15).reverse();
+    }
+  }
+
+  var mm = gsap.matchMedia();
+
+  // PC : 섹션 고정 — 앞 한 화면은 제목·수치, 뒤 한 화면은 마무리 문구
+  mm.add('(min-width: 1025px)', function () {
     ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: '+=100%',
-      pin: true
+      end: '+=200%',
+      pin: true,
+      onUpdate: function (self) { showClose(self.progress >= 0.5, true); }
     });
+    return function () { showClose(false, true); };
+  });
+
+  // 태블릿·모바일 : 고정 없이 수치 아래에서 화면에 들어오면 올라옴
+  mm.add('(max-width: 1024px)', function () {
+    ScrollTrigger.create({
+      trigger: close,
+      start: 'top 85%',
+      onEnter: function () { showClose(true, false); }
+    });
+    ScrollTrigger.create({
+      trigger: close,
+      start: 'top bottom',
+      onLeaveBack: function () { showClose(false, false); }
+    });
+    return function () { showClose(false, false); };
   });
 
 })();
